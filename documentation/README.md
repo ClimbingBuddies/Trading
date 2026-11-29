@@ -61,6 +61,7 @@ The [canonical project plan](project-plan.md) controls authorised work. The [dev
 - [External opinion pipeline](pipelines/external-opinion-pipeline.md)
 - [Research source collection and bounded recovery](pipelines/research-source-recovery.md)
 - [Provider, reader, evaluation and scheduled readiness review](operations/platform-readiness-review-20261119.md)
+- [ASX measurement design, hosted research and provider decision review](operations/asx-measurement-research-review-20261130.md)
 
 ## Monitoring and private workspaces
 

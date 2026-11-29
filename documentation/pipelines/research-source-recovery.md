@@ -60,6 +60,8 @@ The family result is `succeeded` only if every applicable instrument was checked
 
 Run `scripts/research-source-failures.sql` as a read-only diagnostic. It distinguishes saved partial output from source failure and missing collection telemetry. Historical records without this ledger remain unverified; do not invent retrospective attempts.
 
+The diagnostic also reports ledger outcome counts, malformed rows, distinct valid instrument UUIDs, duplicate rows and whether nonempty runtime capability metadata exists. It never returns raw capability text or treats metadata presence as proof of PDF support. Counts do not certify membership in the frozen run universe or evidence quality. A family with many `not_checked` rows needs collection-budget/scope recovery; a new reader alone is not established as the repair. Inspect the protected ledger for actual per-item failures and required actions. See the [30 November review](../operations/asx-measurement-research-review-20261130.md).
+
 ## Verification boundary
 
 An operator diagnosis on 19 November reproduced a web-reader size rejection for an issuer PDF while a different current issuer document was readable. Another issuer's dynamic index/feed and PDF were reachable via public HTTP but unavailable through the web reader. Federal Reserve minutes were readable through the official calendar's HTML link. Reuters retrieval remained unavailable. These observations justify fallback and precise telemetry; they do not certify a future hosted invocation or clear any saved-run blocker.

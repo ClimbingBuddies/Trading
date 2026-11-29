@@ -65,6 +65,37 @@ try {
       assert.equal(r.telemetry_state, 'COLLECTION_TELEMETRY_UNVERIFIED');
     }
   });
+  await check('collection counts expose unvisited scope without leaking reader detail', async () => {
+    const other = '00000000-0000-4000-8000-000000000004';
+    await db.query('update opinion_source_review_results set metadata=$1', [{
+      reader_capabilities: {private_detail: 'synthetic-private-marker'},
+      coverage_ledger: [{instrument_id: source, outcome: 'verified_material'},
+        {instrument_id: other, outcome: 'not_checked'},
+        {instrument_id: source, outcome: 'blocked'}, {instrument_id: 'private-marker', outcome: 'invented'}, null]
+    }]);
+    const [r] = await read();
+    assert.equal(r.reader_capability_state, 'RECORDED_REQUIRES_EVIDENCE_REVIEW');
+    assert.equal(r.checked_rows, 1); assert.equal(r.not_checked_rows, 1);
+    assert.equal(r.blocked_rows, 1); assert.equal(r.invalid_rows, 2);
+    assert.equal(r.distinct_instruments, 2); assert.equal(r.duplicate_instrument_rows, 1);
+    assert.ok(!JSON.stringify(r).includes('private-marker'));
+    assert.ok(!JSON.stringify(r).includes('synthetic-private-marker'));
+  });
+  await check('UUID case differences cannot hide duplicate coverage', async () => {
+    const uuid = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+    await db.query('update opinion_source_review_results set metadata=$1', [{coverage_ledger: [
+      {instrument_id: uuid, outcome: 'blocked'}, {instrument_id: uuid.toUpperCase(), outcome: 'not_checked'}
+    ]}]);
+    const [r] = await read();
+    assert.equal(r.distinct_instruments, 1); assert.equal(r.duplicate_instrument_rows, 1);
+    assert.equal(r.invalid_rows, 0);
+  });
+  await check('empty and malformed capabilities never certify a reader', async () => {
+    for (const capabilities of [null, {}, [], 'verified']) {
+      await db.query('update opinion_source_review_results set metadata=$1', [{reader_capabilities: capabilities}]);
+      assert.equal((await read())[0].reader_capability_state, 'RUNTIME_CAPABILITIES_UNVERIFIED');
+    }
+  });
   await check('latest execution wins even when review date differs', async () => {
     await db.query(`insert into opinion_reviews values ($1,'2026-11-17','2026-11-19T00:01Z',null,'running',0,0,0,0)`,
       ['00000000-0000-4000-8000-000000000003']);
