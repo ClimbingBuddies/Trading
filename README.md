@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Review ASX measurement design, hosted research access and provider fit
 
-Started (UTC): 2026-11-19T05:15:03.025Z
+Started (UTC): 2026-11-29T23:51:28.101Z
 
-Heartbeat (UTC): 2026-11-19T05:47:37.831Z
+Heartbeat (UTC): 2026-11-29T23:51:28.101Z
 
-Branch: n/a
+Branch: codex/asx-measurement-research-review
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: da7afbc210aa1c3ceaef9d3e2e00e46976079fb0
+Published commit: none verified
 
-State revision: 219
+State revision: 220
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
