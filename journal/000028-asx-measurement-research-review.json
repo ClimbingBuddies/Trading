@@ -1,0 +1,63 @@
+{
+  "description": "Reviewed ASX measurement design, hosted research access and provider fit; exposed unvisited/invalid/duplicate source coverage safely.",
+  "databaseAndApi": "No hosted schema, API, permission, analytical or scheduler mutation. Pure table SELECT diagnostic verified. PR75 merged at ff6755b8346cf9a7ba0d8545f7efba4983e82f61 with reviewed source-tree parity.",
+  "decisions": [
+    "ASX VAS benchmark/phase policy/provider transport remain implementation proposals pending methodology and provider decisions.",
+    "Prioritize expired calendar trust and renewal reliability, followed by bounded research coverage execution; reader absence alone is not established.",
+    "No provider purchase/migration/enquiry or historical-data deletion."
+  ],
+  "risks": [
+    "Hosted full-byte/PDF capability remains unverified; selected original HTML and telemetry adoption are established.",
+    "Nasdaq evaluation and ASX research/convergence calendar trust expired; existing gates remain active.",
+    "Provider account-specific applicability and immutable audit retention rights remain unverified."
+  ],
+  "tests": [
+    {
+      "command": "PGLITE_MODULE=<isolated pinned PGlite0.3.14> node scripts/test-research-source-failures.mjs",
+      "result": "passed",
+      "scope": "11 actual PostgreSQL SELECT scenarios, independently rerun: legacy/malformed/private metadata, coverage counts and case-normalised UUID duplicate handling."
+    },
+    {
+      "command": "git diff --check; local Markdown target validation; independent code/source review",
+      "result": "passed",
+      "scope": "80 local targets resolve; official provider/ASX/Vanguard sources rechecked; no material review findings remain."
+    },
+    {
+      "command": "Protected live table-only diagnostic and readback",
+      "result": "passed",
+      "scope": "Latest source ledgers reconcile; capability presence does not certify reader or scope. No analytical write."
+    }
+  ],
+  "outstanding": [
+    "Start calendar trust/renewal reliability repair immediately using official evidence, immutable revisions, exact service/environment review and guarded import.",
+    "Review bounded research execution and source integrity from actual per-item ledgers.",
+    "Resolve explicit benchmark/phase/provider terms and cost decisions before measured ASX enablement; full unattended/display acceptance remains open."
+  ],
+  "recovery": "Revert bounded source commit31c0d664405628d3c8580775c58f5bc14f7f0716 if necessary; no database rollback. Historical analytical/collection data remains intact.",
+  "sequence": 28,
+  "timestamp": "2026-11-29T23:59:55.697Z",
+  "author": "Cody",
+  "taskId": "asx-measurement-research-review",
+  "commit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+  "baseCommit": "da7afbc210aa1c3ceaef9d3e2e00e46976079fb0",
+  "branch": "codex/asx-measurement-research-review",
+  "files": [
+    "documentation/README.md",
+    "documentation/operations/asx-measurement-research-review-20261130.md",
+    "documentation/pipelines/research-source-recovery.md",
+    "scripts/research-source-failures.sql",
+    "scripts/test-research-source-failures.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+    "locallyTested": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+    "remotelyPublished": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}

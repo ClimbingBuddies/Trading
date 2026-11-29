@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 224,
+  "revision": 225,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -15,7 +15,7 @@
     "tests"
   ],
   "startedAt": "2026-11-29T23:51:28.101Z",
-  "heartbeatAt": "2026-11-29T23:58:17.846Z",
+  "heartbeatAt": "2026-11-29T23:59:55.697Z",
   "localChanges": "clean",
   "branch": "codex/asx-measurement-research-review",
   "publishedCommit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
@@ -27,13 +27,6 @@
   },
   "warningIssue": 39,
   "journal": [
-    {
-      "sequence": 8,
-      "path": "journal/000008-quote-recovery-ai-cutover.json",
-      "taskId": "quote-recovery-ai-cutover",
-      "commit": "b96ed236d62613d95ba8e42e42888c208a062b6e",
-      "description": "Merged AI handover and deployed reviewed quote interruption recovery; hosted AI account setup and next genuine cycle remain pending."
-    },
     {
       "sequence": 9,
       "path": "journal/000009-source-account-ai-cutover.json",
@@ -166,12 +159,22 @@
       "taskId": "platform-readiness-batch",
       "commit": "da7afbc210aa1c3ceaef9d3e2e00e46976079fb0",
       "description": "Completed platform readiness batch; repaired mutable ASX note identity and evaluator receipt provenance, with genuine watchdog confirmation."
+    },
+    {
+      "sequence": 28,
+      "path": "journal/000028-asx-measurement-research-review.json",
+      "taskId": "asx-measurement-research-review",
+      "commit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+      "description": "Reviewed ASX measurement design, hosted research access and provider fit; exposed unvisited/invalid/duplicate source coverage safely."
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "da7afbc210aa1c3ceaef9d3e2e00e46976079fb0",
   "localHead": "f7a73f2cdef71fb9db158b86085194e27357b2e9",
-  "lastJournal": null,
+  "lastJournal": {
+    "path": "journal/000028-asx-measurement-research-review.json",
+    "commit": "31c0d664405628d3c8580775c58f5bc14f7f0716"
+  },
   "releasedAt": "2026-11-19T05:47:37.831Z",
   "lastOwner": "Cody",
   "handoff": null
