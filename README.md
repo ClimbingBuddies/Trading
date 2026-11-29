@@ -8,14 +8,14 @@ Task: Review ASX measurement design, hosted research access and provider fit
 
 Started (UTC): 2026-11-29T23:51:28.101Z
 
-Heartbeat (UTC): 2026-11-29T23:52:46.606Z
+Heartbeat (UTC): 2026-11-29T23:54:43.741Z
 
 Branch: codex/asx-measurement-research-review
 
-Local changes at last observation: unknown-editing
+Local changes at last observation: unpublished
 
 Published commit: none verified
 
-State revision: 222
+State revision: 223
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
