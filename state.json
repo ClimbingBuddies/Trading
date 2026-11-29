@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 220,
+  "revision": 221,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -15,8 +15,8 @@
     "tests"
   ],
   "startedAt": "2026-11-29T23:51:28.101Z",
-  "heartbeatAt": "2026-11-29T23:51:28.101Z",
-  "localChanges": "clean",
+  "heartbeatAt": "2026-11-29T23:51:59.356Z",
+  "localChanges": "unknown-editing",
   "branch": "codex/asx-measurement-research-review",
   "publishedCommit": null,
   "stableIntegration": null,
@@ -170,7 +170,7 @@
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "da7afbc210aa1c3ceaef9d3e2e00e46976079fb0",
-  "localHead": "f343d97d1480b5bd1a1bb201158e6d4201a16fdf",
+  "localHead": "f7a73f2cdef71fb9db158b86085194e27357b2e9",
   "lastJournal": null,
   "releasedAt": "2026-11-19T05:47:37.831Z",
   "lastOwner": "Cody",
