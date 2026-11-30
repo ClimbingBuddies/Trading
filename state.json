@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "revision": 240,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "1752130f-6ac6-4a97-8797-f22d5fdf41cd",
-  "taskId": "asx-source-proof-path",
-  "task": "Repair ASX alert reading and verify issuer proof flow",
+  "revision": 241,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "controller",
     "research source procedures",
@@ -15,9 +15,9 @@
     "tests"
   ],
   "startedAt": "2026-11-30T02:49:23.724Z",
-  "heartbeatAt": "2026-11-30T03:11:12.953Z",
-  "localChanges": "clean",
-  "branch": "codex/asx-source-proof-path",
+  "heartbeatAt": "2026-11-30T03:11:28.033Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
   "stableIntegration": null,
   "production": {
@@ -175,7 +175,7 @@
     "path": "journal/000030-asx-source-proof-path.json",
     "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e"
   },
-  "releasedAt": "2026-11-30T01:01:21.987Z",
+  "releasedAt": "2026-11-30T03:11:28.033Z",
   "lastOwner": "Cody",
   "handoff": null
 }
