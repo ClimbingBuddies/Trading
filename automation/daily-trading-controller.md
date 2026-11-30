@@ -1,7 +1,7 @@
 # Daily Trading Controller
 
-**Specification version:** 1.17 (bounded source recovery and precise failure evidence)
-**Last updated:** 19 November 2026
+**Specification version:** 1.18 (calendar renewal handoff and research coverage rotation)
+**Last updated:** 30 November 2026
 **System:** Discover Boulders Markets / Trading  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`
 
@@ -40,6 +40,8 @@ At the beginning of every invocation retrieve this controller file fresh from `C
 Before executing a downstream stage, retrieve that stage's specification fresh. If a required specification cannot be retrieved, do not execute that stage from memory.
 
 Before External Opinion or Market source collection, also retrieve `documentation/pipelines/research-source-recovery.md` at this same resolved commit. Execute its bounded fallback and private collection-ledger rules with the tools actually available. Reader failures, upstream access denials, unvisited scope and provider entitlement are separate reasons. Verify required direct-source receipts before freezing the Market cutoff; never clear an old run with later evidence.
+
+At startup inspect Nasdaq and ASX calendar expiry even when no analytical stage is due. Follow the renewal handoff in `documentation/trading-pipeline-reliability.md` at this commit. Continue all stages whose own inputs are eligible.
 
 ## Systems of record
 

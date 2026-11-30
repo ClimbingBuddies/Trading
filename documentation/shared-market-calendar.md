@@ -31,3 +31,7 @@ No ASX fill calendar is promoted here: historical phase applicability, early-day
 ## Verification
 
 Run Node --test tests/shared-market-calendar.test.mjs. Fourteen checks cover full explicit coverage, missing dates, tampering, expired trust, DST in both hemispheres, holiday/early-close handling, provider mapping, daily timestamp attribution, missing adjusted prices, duplicates and availability times. Passing these does not prove live provider semantics or live SQL integration.
+
+## 30 November Nasdaq renewal
+
+The [reviewed manifest](../data/shared-market-calendars/nasdaq-2026-reviewed-2026-11-30.json) preserves all 365 published dates and 251 sessions. The [trust record](../data/shared-market-calendars/nasdaq-2026-reviewed-2026-11-30.trust.json) expires 7 December at 00:40 UTC. Nasdaq’s published hours, 2026 holiday table and [Thanksgiving notice](https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69) agree on the session facts. The [status page](https://www.nasdaqtrader.com/Trader.aspx?id=MarketSystemStatus) displayed normal operation at inspection. This observation has no historical or future halt coverage. Retain the daily official-alert check. The [import](../scripts/import-nasdaq-calendar-20261130.sql) adds a new revision and preserves pinned evidence.

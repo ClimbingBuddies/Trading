@@ -5,8 +5,8 @@ import {createHash} from 'node:crypto';
 import {validateAsxResearchCalendar} from '../lib/asx-research-calendar.mjs';
 import {prepareAsxResearchReadiness} from '../scripts/prepare-asx-research-readiness.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-const manifest=JSON.parse(read('data/shared-market-calendars/asx-research-2026-20261118.json'));
-const trust=JSON.parse(read('data/shared-market-calendars/asx-research-2026-20261118.trust.json'));
+const manifest=JSON.parse(read('data/shared-market-calendars/asx-research-2026-20261130.json'));
+const trust=JSON.parse(read('data/shared-market-calendars/asx-research-2026-20261130.trust.json'));
 const template=read('scripts/asx-research-readiness.template.sql');
 const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'
   ?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
@@ -14,7 +14,7 @@ const hash=m=>createHash('sha256').update(canonical(m)).digest('hex');
 const copy=()=>[structuredClone(manifest),structuredClone(trust)];
 const reject=(change,pattern)=>{const [m,t]=copy();change(m,t);assert.throws(()=>validateAsxResearchCalendar(m,t),pattern);};
 test('reviewed manifest has exact bounded contiguous date coverage and independently reproduced hash',()=>{
-  assert.equal(hash(manifest),'0880fe1d9a18236844eb6bf788d2dfb8e1f54ef316975d26b6478710194aeb1a');
+  assert.equal(hash(manifest),'2ae9e6e25b4f4a81695b08fb93fb7866e218f8f6e17f51186563c08ab040f6d9');
   assert.equal(trust.manifestHash,hash(manifest));assert.equal(manifest.days.length,67);
   assert.equal(manifest.days.filter(d=>d.status==='OPEN').length,47);
   assert.equal(manifest.days.filter(d=>d.status==='CLOSED').length,20);

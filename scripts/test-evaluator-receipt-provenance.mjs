@@ -62,6 +62,29 @@ async function provenanceChecks(){
   eq((await query('select evaluator_revision from private.shared_evaluation_runs'))[0].evaluator_revision,null);
   eq(await query('select * from cron.job order by jobid'),cronBefore);
   scenarios++;console.log('PASS exact guarded install, idle/drift refusal, historical preservation and unchanged privileges/schedule/wrapper');
+  // The next monitor release must preserve the evaluator's installed receipt semantics.
+  await db.exec(`alter table market_convergence.asx_calendars_v1 add column manifest jsonb
+    default '{"startDate":"2026-10-15","endDate":"2026-12-20"}'`);
+  const reporting=await readFile('supabase/migrations/20261130004100_repair_calendar_and_research_reporting.sql','utf8');
+  const restoreReporting=await readFile('scripts/rollback-calendar-and-research-reporting.sql','utf8');
+  await db.exec(reporting);
+  await db.exec('begin');
+  try {
+    const problemsAt=async at=>(await query('select private.trading_pipeline_core_snapshot_v1($1) s',[at]))[0].s.problems;
+    const has=async(at,code)=>(await problemsAt(at)).some(p=>p.code===code);
+    eq(await has('2026-11-23T02:34:20Z','ASX_CALENDAR_VERIFICATION_EXPIRING'),false);
+    eq(await has('2026-11-23T02:34:21Z','ASX_CALENDAR_VERIFICATION_EXPIRING'),true);
+    eq(await has('2026-11-25T02:34:21Z','ASX_CALENDAR_VERIFICATION_REQUIRED'),true);
+    await db.exec("insert into public.opinion_reviews values(gen_random_uuid(),'2026-11-17','scheduled-external-opinion-review','2026-11-18T00:01Z','2026-11-18T00:04Z','partial')");
+    eq(await has('2026-11-18T00:03Z','EXTERNAL_REVIEW_PARTIAL'),false);
+    eq(await has('2026-11-18T01:00Z','EXTERNAL_REVIEW_PARTIAL'),true);
+    eq(await has('2026-11-18T02:14:59Z','CONTROLLER_NOT_SEEN'),false);
+    assert.match((await problemsAt('2026-11-18T02:15Z')).find(p=>p.code==='CONTROLLER_NOT_SEEN').nextAction,/hosted Daily Trading Controller/);
+  } finally {await db.exec('rollback');}
+  await db.exec(restoreReporting);
+  eq((await def(signatures[1])).replaceAll('\r',''),patchedDefs[1].replaceAll('\r',''));
+  eq(await security(),beforeSecurity);
+  scenarios++;console.log('PASS two-day ASX warning, exact expiry, terminal partial review, hosted missing-run guidance and exact recovery');
   // Guard checks above and recovery checks below execute unmodified clocks.
   // Rebind only clocks for deterministic dated monitoring and run receipts.
   for(const d of patchedDefs)await db.exec(clock(d));
