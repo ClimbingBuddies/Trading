@@ -1,0 +1,46 @@
+{
+  "description": "Verified saved research coverage and the released collection order against current shared-decision scope.",
+  "databaseAndApi": "Aggregate protected readback only. No analytical, schema, service or schedule changes.",
+  "decisions": [
+    "Retain the released rotation and check dated receipts on its next eligible hosted invocation."
+  ],
+  "risks": [
+    "A preview of current priority order cannot verify hosted adoption or prove the original cause of a short review."
+  ],
+  "tests": [
+    {
+      "command": "Trading read-only ledger, scope, freshness and collection-order reconciliation",
+      "result": "passed",
+      "scope": "All active source families reconciled; unvisited stock/source pairs separated from blocked sources and stale research."
+    },
+    {
+      "command": "PGlite test-research-collection-order.mjs and test-research-source-failures.mjs",
+      "result": "passed",
+      "scope": "Actual rotation SQL plus 11 diagnostic scenarios."
+    }
+  ],
+  "outstanding": [
+    "Check next hosted claim, distinct watched coverage, stop evidence, fresh assessments and independent tracker reconciliation."
+  ],
+  "recovery": "No database or application rollback required.",
+  "sequence": 31,
+  "timestamp": "2026-11-30T06:00:28.494Z",
+  "author": "Cody",
+  "taskId": "saved-research-coverage",
+  "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+  "baseCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+  "branch": "codex/saved-research-coverage",
+  "files": [],
+  "checkpoints": {
+    "localWorking": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "locallyTested": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "remotelyPublished": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}

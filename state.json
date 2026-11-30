@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 244,
+  "revision": 245,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -12,7 +12,7 @@
     "Read-only coverage diagnosis and focused verification"
   ],
   "startedAt": "2026-11-30T05:52:39.784Z",
-  "heartbeatAt": "2026-11-30T05:58:36.301Z",
+  "heartbeatAt": "2026-11-30T06:00:28.494Z",
   "localChanges": "clean",
   "branch": "codex/saved-research-coverage",
   "publishedCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
@@ -24,13 +24,6 @@
   },
   "warningIssue": 39,
   "journal": [
-    {
-      "sequence": 11,
-      "path": "journal/000011-calendar-readiness.json",
-      "taskId": "calendar-readiness",
-      "commit": "86bf825d02ff2f642655e5fc9403c2d112a0684e",
-      "description": "Renewed reviewed Nasdaq calendar trust and reconciled daily-loop readiness; PR51 merged at 8335aba0facb261c90513d04e0d5de8494db5702, tree verified against reviewed feature."
-    },
     {
       "sequence": 12,
       "path": "journal/000012-gap-triggered-history.json",
@@ -163,12 +156,22 @@
       "taskId": "asx-source-proof-path",
       "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
       "description": "Verified the ASX alert and issuer-source evidence path and repaired recovery guidance for actual hosted transport failures."
+    },
+    {
+      "sequence": 31,
+      "path": "journal/000031-saved-research-coverage.json",
+      "taskId": "saved-research-coverage",
+      "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+      "description": "Verified saved research coverage and the released collection order against current shared-decision scope."
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
   "localHead": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
-  "lastJournal": null,
+  "lastJournal": {
+    "path": "journal/000031-saved-research-coverage.json",
+    "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e"
+  },
   "releasedAt": "2026-11-30T03:11:28.033Z",
   "lastOwner": "Cody",
   "handoff": null
