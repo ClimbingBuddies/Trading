@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "revision": 225,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "e1ba831d-8247-4288-9be6-431c8475c035",
-  "taskId": "asx-measurement-research-review",
-  "task": "Review ASX measurement design, hosted research access and provider fit",
+  "revision": 226,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "documentation",
     "automation",
@@ -15,9 +15,9 @@
     "tests"
   ],
   "startedAt": "2026-11-29T23:51:28.101Z",
-  "heartbeatAt": "2026-11-29T23:59:55.697Z",
-  "localChanges": "clean",
-  "branch": "codex/asx-measurement-research-review",
+  "heartbeatAt": "2026-11-30T00:00:08.607Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
   "stableIntegration": null,
   "production": {
@@ -175,7 +175,7 @@
     "path": "journal/000028-asx-measurement-research-review.json",
     "commit": "31c0d664405628d3c8580775c58f5bc14f7f0716"
   },
-  "releasedAt": "2026-11-19T05:47:37.831Z",
+  "releasedAt": "2026-11-30T00:00:08.607Z",
   "lastOwner": "Cody",
   "handoff": null
 }
