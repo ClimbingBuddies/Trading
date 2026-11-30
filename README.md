@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Repair ASX alert reading and verify issuer proof flow
 
-Started (UTC): 2026-11-30T00:37:10.556Z
+Started (UTC): 2026-11-30T02:49:23.724Z
 
-Heartbeat (UTC): 2026-11-30T01:01:21.987Z
+Heartbeat (UTC): 2026-11-30T02:49:23.724Z
 
-Branch: n/a
+Branch: codex/asx-source-proof-path
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67
+Published commit: none verified
 
-State revision: 234
+State revision: 235
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
