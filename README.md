@@ -8,14 +8,14 @@ Task: Repair ASX alert reading and verify issuer proof flow
 
 Started (UTC): 2026-11-30T02:49:23.724Z
 
-Heartbeat (UTC): 2026-11-30T03:08:02.596Z
+Heartbeat (UTC): 2026-11-30T03:09:11.815Z
 
 Branch: codex/asx-source-proof-path
 
-Local changes at last observation: unpublished
+Local changes at last observation: clean
 
-Published commit: none verified
+Published commit: c76842c1b61480f4031a3f62aeaaaeb644ec0c8e
 
-State revision: 238
+State revision: 239
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
