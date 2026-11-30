@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 243,
+  "revision": 244,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -12,10 +12,10 @@
     "Read-only coverage diagnosis and focused verification"
   ],
   "startedAt": "2026-11-30T05:52:39.784Z",
-  "heartbeatAt": "2026-11-30T05:53:28.815Z",
-  "localChanges": "unknown-editing",
+  "heartbeatAt": "2026-11-30T05:58:36.301Z",
+  "localChanges": "clean",
   "branch": "codex/saved-research-coverage",
-  "publishedCommit": null,
+  "publishedCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
