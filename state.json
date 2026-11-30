@@ -1,24 +1,26 @@
 {
   "protocol": 1,
-  "revision": 226,
-  "status": "free",
-  "owner": null,
-  "ownerId": null,
-  "cloneId": null,
-  "acquisitionId": null,
-  "taskId": null,
-  "task": null,
+  "revision": 227,
+  "status": "held",
+  "owner": "Cody",
+  "ownerId": "cody",
+  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
+  "acquisitionId": "4cd2cd44-d89b-4bdb-a171-f4c27c325982",
+  "taskId": "calendar-coverage-reporting",
+  "task": "Renew exchange calendars and repair source coverage and controller reporting",
   "scope": [
-    "documentation",
-    "automation",
-    "scripts",
-    "tests"
+    "calendars",
+    "controller",
+    "research",
+    "monitor",
+    "tests",
+    "documentation"
   ],
-  "startedAt": "2026-11-29T23:51:28.101Z",
-  "heartbeatAt": "2026-11-30T00:00:08.607Z",
-  "localChanges": "secured",
-  "branch": null,
-  "publishedCommit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+  "startedAt": "2026-11-30T00:37:10.556Z",
+  "heartbeatAt": "2026-11-30T00:37:10.556Z",
+  "localChanges": "clean",
+  "branch": "codex/calendar-coverage-reporting",
+  "publishedCommit": null,
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
@@ -169,12 +171,9 @@
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
-  "baseCommit": "da7afbc210aa1c3ceaef9d3e2e00e46976079fb0",
+  "baseCommit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
   "localHead": "f7a73f2cdef71fb9db158b86085194e27357b2e9",
-  "lastJournal": {
-    "path": "journal/000028-asx-measurement-research-review.json",
-    "commit": "31c0d664405628d3c8580775c58f5bc14f7f0716"
-  },
+  "lastJournal": null,
   "releasedAt": "2026-11-30T00:00:08.607Z",
   "lastOwner": "Cody",
   "handoff": null
