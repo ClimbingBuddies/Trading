@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "revision": 233,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "4cd2cd44-d89b-4bdb-a171-f4c27c325982",
-  "taskId": "calendar-coverage-reporting",
-  "task": "Renew exchange calendars and repair source coverage and controller reporting",
+  "revision": 234,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "calendars",
     "controller",
@@ -17,9 +17,9 @@
     "documentation"
   ],
   "startedAt": "2026-11-30T00:37:10.556Z",
-  "heartbeatAt": "2026-11-30T01:01:07.200Z",
-  "localChanges": "clean",
-  "branch": "codex/calendar-coverage-reporting",
+  "heartbeatAt": "2026-11-30T01:01:21.987Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
   "stableIntegration": null,
   "production": {
@@ -177,7 +177,7 @@
     "path": "journal/000029-calendar-coverage-reporting.json",
     "commit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67"
   },
-  "releasedAt": "2026-11-30T00:00:08.607Z",
+  "releasedAt": "2026-11-30T01:01:21.987Z",
   "lastOwner": "Cody",
   "handoff": null
 }
