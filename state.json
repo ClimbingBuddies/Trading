@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 237,
+  "revision": 238,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -15,7 +15,7 @@
     "tests"
   ],
   "startedAt": "2026-11-30T02:49:23.724Z",
-  "heartbeatAt": "2026-11-30T02:57:30.180Z",
+  "heartbeatAt": "2026-11-30T03:08:02.596Z",
   "localChanges": "unpublished",
   "branch": "codex/asx-source-proof-path",
   "publishedCommit": null,
