@@ -38,6 +38,12 @@ Recovering one current document does not establish comprehensive current-news co
 
 For paginated indexes, inspect returned page/count/total metadata; a requested page size is not proof that the server honoured it. Follow public next-page links within the collection budget and applicable lookback. Record any pages/scope left unread. A homepage's "latest" label is not a publication date; verify the actual document date and compare with the current index. Never substitute an older presentation as current merely because it is easier to open.
 
+## Issuer proof before publication
+
+An issuer's announcements page can embed a table whose HTML lists the oldest rows first even when the displayed table shows the newest. Follow the actual widget link, inspect the dated entries and select by publication time. Follow the selected entry to its preview, then follow the preview's actual document link. Verify issuer, content and date from the original. Never construct a binary URL by rewriting the preview path.
+
+Hash the complete original bytes with a capable authorized reader. Keep the publication time separate from the database receipt time. For an eligible new assessment, save the verified receipt before freezing the cutoff and link it to the assessment's evidence. A matching historical hash establishes that old document's identity. More recent announcements still need their own materiality and source checks.
+
 ## Source-specific collection
 
 - **Official company:** follow the issuer's current announcement/financial-report page and its actual document links. Some issuer sites use a linked WebLink feed and return a PDF after an ASPX redirect. Treat discovery, document fetch and evidence validation as separate steps. Do not guess headline IDs or globally approve WebLink domains.

@@ -1,6 +1,6 @@
 # Daily Trading Controller
 
-**Specification version:** 1.18 (calendar renewal handoff and research coverage rotation)
+**Specification version:** 1.19 (hosted ASX alert verification and issuer proof)
 **Last updated:** 30 November 2026
 **System:** Discover Boulders Markets / Trading  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`
@@ -42,6 +42,8 @@ Before executing a downstream stage, retrieve that stage's specification fresh. 
 Before External Opinion or Market source collection, also retrieve `documentation/pipelines/research-source-recovery.md` at this same resolved commit. Execute its bounded fallback and private collection-ledger rules with the tools actually available. Reader failures, upstream access denials, unvisited scope and provider entitlement are separate reasons. Verify required direct-source receipts before freezing the Market cutoff; never clear an old run with later evidence.
 
 At startup inspect Nasdaq and ASX calendar expiry even when no analytical stage is due. Follow the renewal handoff in `documentation/trading-pipeline-reliability.md` at this commit. Continue all stages whose own inputs are eligible.
+
+For ASX alert timeouts or a legend-only response, follow the live alert procedure in `documentation/asx-research-calendar.md` from this commit before Market research or convergence. Record the observed result, any outstanding widget proof and the affected session. Apply the issuer proof procedure before freezing a new research cutoff.
 
 ## Systems of record
 

@@ -28,6 +28,8 @@ Coverage limitations remain PARTIAL, never COMPLETE. Calendar expiry warnings be
 
 ## Recovery
 
+After a missing initial receipt, inspect the hosted run result when available and the latest **comments** on the progress and controller incidents as well as their descriptions. A controller can start and have its first claim rejected before any attempt exists in Trading. Report that distinctly from a disabled schedule or an unknown run state. Record the rejection reason, task role, last successful comparable invocation and whether any write committed. Leave rejected operations stopped while the owner reviews the runtime's effective authority.
+
 1. Inspect the incident, invocation UUID, source SHA and actual subsystem records.
 2. Classify missing invocation, stalled worker, missing prices, missing research, unpublished assessment, unevaluated call or unsupported instrument.
 3. Restore the failed dependency; queue only missing daily bars through the existing history queue. Verify the exchange calendar from official sources before importing a new immutable revision.
