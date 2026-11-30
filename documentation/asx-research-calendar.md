@@ -2,7 +2,9 @@
 
 This boundary checks whether admitted Yahoo raw daily history is ready for independent research. It does not enable paper fills, ASX evaluation, a benchmark, provider rights or publication. No table, function, grant or schedule is installed by this release.
 
-## Reviewed calendar
+Current renewal: [30 November 2026](#30-november-renewal).
+
+## Original reviewed calendar
 
 `data/shared-market-calendars/asx-research-2026-20261118.json` lists every date from 15 October through 20 December 2026: 67 dates, 47 OPEN weekdays. It has no opening/closing timestamps and cannot be imported with the shared fill-calendar importer. Its separate `.trust.json` binds the canonical SHA256, purpose and revision to reviewed sources. Review expires **25 November 2026 02:34:21 UTC**. Date coverage does not extend review expiry.
 
@@ -44,7 +46,7 @@ If a fresh read through the existing `fetchYahoo` normalizer now returns the mis
 
 Verify the actual terminal job and linked audit, retained rejected-bar evidence, admitted target date and matching Technical source before declaring recovery. A queued job alone is not recovery. A zero-volume provider bar can be retained under the existing source contract; it is not proof of an executed trade, continuous liquidity or an eligible paper fill. Preserve all prior job/audit records. Do not reset or replay an existing recovery key after failure without a new review.
 
-### Research coverage review — 19 November 2026, before 08:00 Perth
+### Research coverage review â€” 19 November 2026, before 08:00 Perth
 
 The first overnight verification after PR69 found 70 scheduled watchdog executions succeeded from 18 November 14:15 through 19 November 07:30 Perth. ASX failures are isolated from ordinary monitoring, so these cron receipts alone do not prove 70 healthy ASX snapshots. The latest saved ASX snapshot was independently readable and classified its actual blockers. No ASX alert rules were configured; a real configured crossing and daily AI controller acceptance remain separate checks.
 
@@ -65,8 +67,12 @@ Queue size alone is not queue position. The live claim function matches the 17 N
 
 Today's 08:00 controller was not yet due at this review cutoff. Its adoption must be established from its actual source SHA, stage receipts, saved assessment/evidence rows and native convergence receipts. Price readiness does not certify current issuer research or successful publication. Do not launch a competing manual Market run or backfill an earlier cutoff to make this review appear complete.
 
-### Recovery verification — 19 November 2026, after 08:00 Perth
+### Recovery verification â€” 19 November 2026, after 08:00 Perth
 
 The single queued recovery completed on its first attempt at 08:00. The unchanged readiness query subsequently admitted the 18 November target session for all 15 active ASX instruments. The immediate post-load Technical hook left a failure warning while the scheduled full refresh was running. That full refresh succeeded at 08:01 with 15 admitted ASX sources, 240 indicator rows and 15 partial scores; all 15 score snapshots matched current source evidence, including the recovered instrument. Partial scores retain unavailable long-history indicators and are not source failures.
 
 The warning remains historical evidence and was not erased or used to trigger another provider download. This verifies that recovery and the independent Technical branch, not AI research or publication. The genuine controller recorded the current operational source revision and completed Opportunity before starting External Opinion; downstream acceptance still requires its own saved results.
+
+## 30 November renewal
+
+The current date-only manifest and trust file use revision `asx-research-2026-20261130`. The 67-date coverage is unchanged. The [cash calendar](https://asxonline.com/content/dam/asxonline/public/notices/2025/august/asxtrade2026.pdf) and [exchange status](https://www.asx.com.au/markets/market-resources/system-status) were rechecked. The October Saturday BCP test and November email-service notices did not change the scheduled dates. Trust expires 7 December at 00:40 UTC (08:40 Perth). Regenerate the readiness query with the current revision's manifest and trust. Import the same revision into the separate convergence calendar using [the reviewed SQL](../scripts/import-asx-research-calendar-20261130.sql).

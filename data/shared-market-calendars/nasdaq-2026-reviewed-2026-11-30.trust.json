@@ -1,0 +1,8 @@
+{
+  "exchange": "NASDAQ",
+  "revision": "nasdaq-2026-published-schedule-reviewed-2026-11-30",
+  "manifestHash": "143c85f6fb1a182818b5b01a0d7ef5e5dd5a381e5d03e113d69dc873f4369b19",
+  "verifiedAt": "2026-11-30T00:40:00Z",
+  "validUntil": "2026-12-07T00:40:00Z",
+  "reference": "Reviewed Nasdaq 2026 published dates, regular hours, Thanksgiving notice ETA2026-69 and market system status on 30 November 2026. Daily alerts remain required."
+}

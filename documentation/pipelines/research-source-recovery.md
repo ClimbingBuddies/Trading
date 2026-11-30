@@ -1,6 +1,6 @@
 # Research source collection and recovery
 
-**Execution contract:** 1.1, 19 November 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
+**Execution contract:** 1.2, 30 November 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
 
 The daily controller, External Opinion and independent Market research must read this file at the same resolved GitHub commit before collection. Use only tools actually available in that invocation. A local operator's successful fetch does not prove the hosted task can fetch the same document.
 
@@ -10,6 +10,12 @@ The daily controller, External Opinion and independent Market research must read
 2. Read the live source registry. For issuer documents, establish the official investor-relations page first. An explicitly linked publication host can be an issuer's delivery channel; retain the official page -> document link as provenance. This does not approve that host for a statically restricted source family.
 3. Follow the actual document link and read its body. A search snippet, announcement title, HTTP 200, index page or PDF header alone is not evidence for the document's claims. Preserve original URL, resolved URL, publication date and actual verification time separately. A listing's generic page-count badge is not proof of document length.
 4. Complete required private research receipts before freezing a new Market cutoff. Use the existing trusted helpers and receipt/evidence links; never change receipt times or an existing cutoff. A diagnostic fetch after a cutoff cannot repair that run.
+
+## Work through the frozen scope
+
+At External Opinion preparation, run the read-only [collection order](../../scripts/research-collection-order.sql) from this invocation's exact commit. Intersect it with the frozen active instruments and active sources, and reconcile membership before collection. The order rotates across source families and priority groups, starting each group's least recently visited instrument first. Prior ledgers guide scheduling only. Verify each item's current identity, applicability and evidence afresh. On a permitted same-date retry, inspect the current review's ledger first and preserve its verified work and attempts. Never convert a prior day's visit into today's evidence.
+
+Continue from the next unfinished pair on each pass. Keep verified and exhausted pairs in the ledger. Each item retains its original two-alternative limit across passes. On a source-specific failure, continue independent sources. A small successful sample is not a stopping condition. At each pass check the actual clock, known tool limits and time needed to finalize and perform remaining eligible stages. Stop on completion or a concrete limiting condition. Save a private `collection_progress` object with actual start/stop times, elapsed time, passes, distinct attempted pairs, remaining pairs, and the observed stop reason (including the specific downstream work/time reserved if applicable). If the runtime interrupts before finalization, report the last durable checkpoint as unverified beyond that point. Do not claim the total time budget expired from a short stage duration alone.
 
 ## Bounded fallback order
 

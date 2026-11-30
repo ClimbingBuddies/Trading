@@ -12,6 +12,7 @@ const paths={query:'scripts/asx-research-readiness.sql',template:'scripts/asx-re
   manifest:'data/shared-market-calendars/asx-research-2026-20261118.json',trust:'data/shared-market-calendars/asx-research-2026-20261118.trust.json'};
 const files=Object.fromEntries(await Promise.all(Object.entries(paths).map(async([k,p])=>[k,await readFile(p,'utf8')])));
 const manifest=JSON.parse(files.manifest),trust=JSON.parse(files.trust);
+const historicalQuery=prepareAsxResearchReadiness(manifest,trust,files.template);
 const uid=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const inst=uid(1),provider=uid(100),anchor=uid(200);
 const cutoff='2026-11-18T03:00:00Z',basis='Yahoo native OHLC plus separately supplied adjusted close';
@@ -19,15 +20,15 @@ const initialDates=manifest.days.filter(d=>d.status==='OPEN'&&d.date<='2026-11-1
 let scenarios=0,assertions=0;
 const eq=(a,b,label)=>{assert.deepEqual(a,b,label);assertions++;};
 const query=async(sql,params=[])=>(await pg.query(sql,params)).rows;
-const readAt=(at=cutoff,text=files.query)=>{
+const readAt=(at=cutoff,text=historicalQuery)=>{
   assert.match(at,/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/);
   return text.replaceAll('statement_timestamp()',`'${at}'::timestamptz`);
 };
-async function inspect(at=cutoff,text=files.query){
+async function inspect(at=cutoff,text=historicalQuery){
   await pg.exec('begin read only;set local role service_role');
   try{return await query(readAt(at,text));}finally{await pg.exec('rollback');}
 }
-const row=async(at=cutoff,text=files.query)=>(await inspect(at,text)).find(r=>r.instrument_id===inst);
+const row=async(at=cutoff,text=historicalQuery)=>(await inspect(at,text)).find(r=>r.instrument_id===inst);
 const source=async(at=cutoff)=>(await query('select technical_engine.asx_source_snapshot_v1($1::uuid,$2::timestamptz) result',[inst,at]))[0].result;
 async function seed(dates=initialDates,end='2026-11-17',at=cutoff){
   await pg.exec('truncate instruments,data_providers,sync_runs,market_observations,watchlist_items,shared_decision_calls,shared_decision_outcomes');
@@ -51,7 +52,7 @@ async function seed(dates=initialDates,end='2026-11-17',at=cutoff){
   }
 }
 async function scenario(name,fn){await seed();try{await fn();scenarios++;console.log('PASS '+name);}catch(error){throw new Error('FAIL '+name+': '+String(error.message).slice(0,2000));}}
-const expect=async(state,at=cutoff,text=files.query)=>{const r=await row(at,text);eq(r.readiness,state,JSON.stringify(r));return r;};
+const expect=async(state,at=cutoff,text=historicalQuery)=>{const r=await row(at,text);eq(r.readiness,state,JSON.stringify(r));return r;};
 const mutateAudit=patch=>pg.query('update sync_runs set metadata=metadata||$1::jsonb where id=$2',[JSON.stringify(patch),anchor]);
 const customSql=(m=structuredClone(manifest),t=structuredClone(trust))=>{t.manifestHash=calendarManifestHash(m);return prepareAsxResearchReadiness(m,t,files.template);};
 try{
@@ -76,7 +77,14 @@ try{
   await pg.exec(await readFile('supabase/migrations/20261118030255_repair_asx_late_session_admission.sql','utf8'));
   const installedSource=(await pg.query("select pg_get_functiondef('technical_engine.asx_source_snapshot_v1(uuid,timestamptz)'::regprocedure) definition")).rows[0].definition;
   await pg.exec(installedSource.replaceAll('clock_timestamp()',"'2027-01-01T00:00:00Z'::timestamptz"));
-  eq(files.query.replaceAll('\r\n','\n'),prepareAsxResearchReadiness(manifest,trust,files.template).replaceAll('\r\n','\n'));
+  await scenario('renewed operational query admits the prior completed Friday on Monday',async()=>{
+    const at='2026-11-30T01:00:00Z',target='2026-11-27';
+    const dates=manifest.days.filter(d=>d.status==='OPEN'&&d.date<=target).map(d=>d.date);
+    await seed(dates,target,at);
+    const r=await expect('RAW_PRICE_SESSION_READY',at,files.query);
+    eq(r.target_session.toISOString().slice(0,10),target);
+    await expect('CALENDAR_REVIEW_EXPIRED_OR_NOT_YET_VALID','2026-12-07T00:40:00Z',files.query);
+  });
   await scenario('real clean source admits raw prices and session target under read-only restricted role',async()=>{
     const s=await source();eq(s.status,'ready');const r=await expect('RAW_PRICE_SESSION_READY');
     eq(r.admitted_open_dates,24);eq(r.target_session.toISOString().slice(0,10),'2026-11-17');eq(r.target_present,true);

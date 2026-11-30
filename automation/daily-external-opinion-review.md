@@ -1,7 +1,7 @@
 # Daily External Opinion Review
 
-**Specification version:** 1.1 (bounded collection recovery; methodology unchanged)
-**Last updated:** 19 November 2026
+**Specification version:** 1.2 (coverage rotation and observed stopping conditions)
+**Last updated:** 30 November 2026
 **System:** Discover Boulders Markets / Trading  
 **Repository:** `ClimbingBuddies/Trading`  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`  
