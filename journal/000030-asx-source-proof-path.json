@@ -1,0 +1,58 @@
+{
+  "description": "Verified the ASX alert and issuer-source evidence path and repaired recovery guidance for actual hosted transport failures.",
+  "databaseAndApi": "No schema, privilege, schedule or deployed service changes. Used existing network extension for bounded uncredentialed public checks. PR77 merged at f5dacfe20f7cd54b73934e3eb39879d4b4239ce8 and source-tree parity verified.",
+  "decisions": [
+    "Only accept the complete official notice chain. Where the widget transport drops alone, fresh same-invocation direct proof remains required.",
+    "Inspect run results and recent incident comments before attributing a missing first claim to scheduling."
+  ],
+  "risks": [
+    "Effective hosted controller claim authorization and access to a complete second reader still require genuine hosted evidence.",
+    "pg_net follows redirects and validates response size after download. Use direct verification when required."
+  ],
+  "tests": [
+    {
+      "command": "PGlite node scripts/test-asx-status.mjs; python scripts/test-asx-status-widget.py",
+      "result": "passed",
+      "scope": "Source-chain, timestamps, HTTP denial, partial transport, feed structure and complete body framing. Independent reviewer verified additional failure cases."
+    },
+    {
+      "command": "Direct and protected-source trace, bounded public alert fetch through Trading, same-window direct HTML verification, git diff --check",
+      "result": "passed",
+      "scope": "Official source links resolved and scoped notices reviewed. Prior issuer hashes reproduced. More recent original issuer filing retrieved and read. No production analytics or stage claims."
+    }
+  ],
+  "outstanding": [
+    "Review the effective hosted controller vs tracker scope and initial claim decision. Preserve all denied operations. Verify a future legitimate stage receipt, fresh ASX proof and resulting publication."
+  ],
+  "recovery": "Revert source through operational branch. No database rollback or schedule change. Existing analytical and incident history remains intact.",
+  "sequence": 30,
+  "timestamp": "2026-11-30T03:11:12.953Z",
+  "author": "Cody",
+  "taskId": "asx-source-proof-path",
+  "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+  "baseCommit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
+  "branch": "codex/asx-source-proof-path",
+  "files": [
+    "automation/daily-trading-controller.md",
+    "documentation/asx-research-calendar.md",
+    "documentation/pipelines/research-source-recovery.md",
+    "documentation/trading-pipeline-reliability.md",
+    "scripts/read-asx-status.sql",
+    "scripts/request-asx-status.sql",
+    "scripts/test-asx-status-widget.py",
+    "scripts/test-asx-status.mjs",
+    "scripts/verify-asx-status-widget.py"
+  ],
+  "checkpoints": {
+    "localWorking": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "locallyTested": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "remotelyPublished": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}

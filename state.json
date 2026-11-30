@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 239,
+  "revision": 240,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -15,7 +15,7 @@
     "tests"
   ],
   "startedAt": "2026-11-30T02:49:23.724Z",
-  "heartbeatAt": "2026-11-30T03:09:11.815Z",
+  "heartbeatAt": "2026-11-30T03:11:12.953Z",
   "localChanges": "clean",
   "branch": "codex/asx-source-proof-path",
   "publishedCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
@@ -27,13 +27,6 @@
   },
   "warningIssue": 39,
   "journal": [
-    {
-      "sequence": 10,
-      "path": "journal/000010-cody-hosted-ai-activation.json",
-      "taskId": "cody-hosted-ai-activation",
-      "commit": "b70f91eb8c600cc0a264a2997c909e548806f4b3",
-      "description": "Activated and verified Cody’s two hosted Trading schedules after the source pause and overlap checks."
-    },
     {
       "sequence": 11,
       "path": "journal/000011-calendar-readiness.json",
@@ -166,12 +159,22 @@
       "taskId": "calendar-coverage-reporting",
       "commit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
       "description": "Renewed the Nasdaq and ASX calendars, repaired research work ordering and installed hosted watchdog reporting."
+    },
+    {
+      "sequence": 30,
+      "path": "journal/000030-asx-source-proof-path.json",
+      "taskId": "asx-source-proof-path",
+      "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+      "description": "Verified the ASX alert and issuer-source evidence path and repaired recovery guidance for actual hosted transport failures."
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
   "localHead": "10bc6b0bc3c946c3054e0125d071070448609770",
-  "lastJournal": null,
+  "lastJournal": {
+    "path": "journal/000030-asx-source-proof-path.json",
+    "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e"
+  },
   "releasedAt": "2026-11-30T01:01:21.987Z",
   "lastOwner": "Cody",
   "handoff": null
