@@ -1,0 +1,80 @@
+{
+  "description": "Renewed the Nasdaq and ASX calendars, repaired research work ordering and installed hosted watchdog reporting.",
+  "databaseAndApi": "Two independently reviewed immutable calendar inserts. Installed repair_calendar_and_research_reporting with unchanged ACLs, tables and schedules. Operational PR76 merged at 10bc6b0bc3c946c3054e0125d071070448609770 with source-tree parity.",
+  "decisions": [
+    "The existing daily tracker now hands an approaching expiry to the development operator per calendar revision. Every renewal requires official evidence and independent review.",
+    "Historical source visits guide order only. Each new research run must acquire current evidence and record its actual stopping condition."
+  ],
+  "risks": [
+    "Provider rights remain operation-specific. Source quality and stale research can still block convergence and publication.",
+    "Full unattended rotation, future renewal notification and authenticated display require subsequent real evidence."
+  ],
+  "tests": [
+    {
+      "command": "npm test",
+      "result": "passed",
+      "scope": "All 508 tests passed. Retried with local Git access after sandboxed coordination fixture Git failed."
+    },
+    {
+      "command": "node scripts/verify-published-nasdaq-calendar.mjs <renewed manifest>; calendar unit suites; isolated PGlite import and readiness checks",
+      "result": "passed",
+      "scope": "365 Nasdaq dates, 251 sessions, 67 date-only ASX dates, prior facts preserved; 37 readiness scenarios and 92 assertions. Official sources and import payloads independently reviewed."
+    },
+    {
+      "command": "isolated PGlite test-evaluator-receipt-provenance.mjs and test-research-collection-order.mjs",
+      "result": "passed",
+      "scope": "14 monitor/evaluation scenarios and 115 assertions, exact reporting rollback. Rotation, malformed ledgers and priority groups verified."
+    },
+    {
+      "command": "Guarded hosted import and migration readback, then observation of ordinary scheduled watchdog",
+      "result": "passed",
+      "scope": "Hosted hashes, expiry, prior session parity and installed monitor definition verified. Subsequent scheduled snapshot picked up both renewals and reported independent downstream blockers."
+    }
+  ],
+  "outstanding": [
+    "Trace the hosted ASX official-alert and issuer-source collection through pre-cutoff evidence and eligible Market assessment for a current watched instrument. Retain unresolved source quality blockers.",
+    "Verify real eligible collector adoption, lower repeated unvisited scope and fresh publication. Observe next renewal warning and completed reviewed renewal."
+  ],
+  "recovery": "Guarded scripts/rollback-calendar-and-research-reporting.sql restores the previous monitor only. Revert source through the operational branch. Preserve inserted revisions and all history; supersede incorrect calendar facts only after fresh official-source review.",
+  "sequence": 29,
+  "timestamp": "2026-11-30T01:01:07.200Z",
+  "author": "Cody",
+  "taskId": "calendar-coverage-reporting",
+  "commit": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
+  "baseCommit": "31c0d664405628d3c8580775c58f5bc14f7f0716",
+  "branch": "codex/calendar-coverage-reporting",
+  "files": [
+    "automation/daily-external-opinion-review.md",
+    "automation/daily-trading-controller.md",
+    "data/shared-market-calendars/asx-research-2026-20261130.json",
+    "data/shared-market-calendars/asx-research-2026-20261130.trust.json",
+    "data/shared-market-calendars/nasdaq-2026-reviewed-2026-11-30.json",
+    "data/shared-market-calendars/nasdaq-2026-reviewed-2026-11-30.trust.json",
+    "documentation/asx-research-calendar.md",
+    "documentation/pipelines/research-source-recovery.md",
+    "documentation/shared-market-calendar.md",
+    "documentation/trading-pipeline-reliability.md",
+    "scripts/asx-research-readiness.sql",
+    "scripts/import-asx-research-calendar-20261130.sql",
+    "scripts/import-nasdaq-calendar-20261130.sql",
+    "scripts/research-collection-order.sql",
+    "scripts/rollback-calendar-and-research-reporting.sql",
+    "scripts/test-asx-research-readiness.mjs",
+    "scripts/test-evaluator-receipt-provenance.mjs",
+    "scripts/test-research-collection-order.mjs",
+    "supabase/migrations/20261130004100_repair_calendar_and_research_reporting.sql",
+    "tests/asx-research-calendar.test.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
+    "locallyTested": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
+    "remotelyPublished": "c21ca95bb4a86e1ed0e15631ba2d92f558ed1b67",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}
