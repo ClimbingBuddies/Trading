@@ -2,7 +2,7 @@
 
 This boundary checks whether admitted Yahoo raw daily history is ready for independent research. It does not enable paper fills, ASX evaluation, a benchmark, provider rights or publication. No table, function, grant or schedule is installed by this release.
 
-Current renewal: [30 November 2026](#30-november-renewal).
+Current renewal: [9 December 2026](#9-december-renewal).
 
 ## Original reviewed calendar
 
@@ -87,3 +87,7 @@ The warning remains historical evidence and was not erased or used to trigger an
 ## 30 November renewal
 
 The current date-only manifest and trust file use revision `asx-research-2026-20261130`. The 67-date coverage is unchanged. The [cash calendar](https://asxonline.com/content/dam/asxonline/public/notices/2025/august/asxtrade2026.pdf) and [exchange status](https://www.asx.com.au/markets/market-resources/system-status) were rechecked. The October Saturday BCP test and November email-service notices did not change the scheduled dates. Trust expires 7 December at 00:40 UTC (08:40 Perth). Regenerate the readiness query with the current revision's manifest and trust. Import the same revision into the separate convergence calendar using [the reviewed SQL](../scripts/import-asx-research-calendar-20261130.sql).
+
+## 9 December renewal
+
+The [dated manifest](../data/shared-market-calendars/asx-research-2026-20261209.json) covers 15 October through 20 December. The exchange notice, cash calendar and official status page, widget, script and incident feed were checked on 9 December Perth. The latest ASX Trade entry concerned restored email service. The [reviewed revision](../data/shared-market-calendars/asx-research-2026-20261209.trust.json) expires on 16 December at 07:44:28 Perth. The [immutable import](../scripts/import-asx-research-calendar-20261209.sql) and operational readiness query use the same hash. Check fresh notices each invocation.

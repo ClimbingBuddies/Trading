@@ -78,12 +78,12 @@ try{
   const installedSource=(await pg.query("select pg_get_functiondef('technical_engine.asx_source_snapshot_v1(uuid,timestamptz)'::regprocedure) definition")).rows[0].definition;
   await pg.exec(installedSource.replaceAll('clock_timestamp()',"'2027-01-01T00:00:00Z'::timestamptz"));
   await scenario('renewed operational query admits the prior completed Friday on Monday',async()=>{
-    const at='2026-11-30T01:00:00Z',target='2026-11-27';
+    const at='2026-12-14T01:00:00Z',target='2026-12-11';
     const dates=manifest.days.filter(d=>d.status==='OPEN'&&d.date<=target).map(d=>d.date);
     await seed(dates,target,at);
     const r=await expect('RAW_PRICE_SESSION_READY',at,files.query);
     eq(r.target_session.toISOString().slice(0,10),target);
-    await expect('CALENDAR_REVIEW_EXPIRED_OR_NOT_YET_VALID','2026-12-07T00:40:00Z',files.query);
+    await expect('CALENDAR_REVIEW_EXPIRED_OR_NOT_YET_VALID','2026-12-15T23:44:28Z',files.query);
   });
   await scenario('real clean source admits raw prices and session target under read-only restricted role',async()=>{
     const s=await source();eq(s.status,'ready');const r=await expect('RAW_PRICE_SESSION_READY');

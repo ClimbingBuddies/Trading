@@ -72,8 +72,8 @@ with calendar_dates(session_date,day_status) as (values
 ), context as materialized (
   select statement_timestamp() cutoff_at,
     (statement_timestamp() at time zone 'Australia/Sydney')::date sydney_today,
-    'asx-research-2026-20261130'::text calendar_revision,'2ae9e6e25b4f4a81695b08fb93fb7866e218f8f6e17f51186563c08ab040f6d9'::text calendar_hash,
-    '2026-11-30T00:40:00Z'::timestamptz verified_at,'2026-12-07T00:40:00Z'::timestamptz valid_until,
+    'asx-research-2026-20261209'::text calendar_revision,'053b1ac7c43a22f7b4c4732684df7746ab4d15ceaf7f6793143f39aba586ef59'::text calendar_hash,
+    '2026-12-08T23:44:28Z'::timestamptz verified_at,'2026-12-15T23:44:28Z'::timestamptz valid_until,
     '2026-10-15'::date coverage_start,'2026-12-20'::date coverage_end
 ), calendar as materialized (
   select c.*, (select max(session_date) from calendar_dates
