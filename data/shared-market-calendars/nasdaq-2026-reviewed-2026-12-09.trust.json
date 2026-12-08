@@ -1,0 +1,8 @@
+{
+  "exchange": "NASDAQ",
+  "revision": "nasdaq-2026-published-schedule-reviewed-2026-12-09",
+  "manifestHash": "2a523d834c60208d20efcb63a1d46f4f25427fffcd322e51e2692e0abd63fe39",
+  "verifiedAt": "2026-12-08T23:44:28Z",
+  "validUntil": "2026-12-15T23:44:28Z",
+  "reference": "Verified the Nasdaq 2026 holiday table, regular-session hours, ETA2026-77 and market system status on 9 December Perth. The NYSE Arca feed switch to SIP did not alter published regular sessions."
+}
