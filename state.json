@@ -1,21 +1,22 @@
 {
   "protocol": 1,
-  "revision": 246,
-  "status": "free",
-  "owner": null,
-  "ownerId": null,
-  "cloneId": null,
-  "acquisitionId": null,
-  "taskId": null,
-  "task": null,
+  "revision": 247,
+  "status": "held",
+  "owner": "Cody",
+  "ownerId": "cody",
+  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
+  "acquisitionId": "9eb34238-b83d-454a-a489-fce04d9789c3",
+  "taskId": "calendar-collection-dec09",
+  "task": "Renew exchange calendars and repair bounded research collection",
   "scope": [
-    "Read-only coverage diagnosis and focused verification"
+    "Calendar artifacts",
+    " collection contract and provider review"
   ],
-  "startedAt": "2026-11-30T05:52:39.784Z",
-  "heartbeatAt": "2026-11-30T06:04:39.026Z",
-  "localChanges": "secured",
-  "branch": null,
-  "publishedCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+  "startedAt": "2026-12-08T23:42:19.988Z",
+  "heartbeatAt": "2026-12-08T23:42:19.988Z",
+  "localChanges": "clean",
+  "branch": "codex/calendar-collection-dec09",
+  "publishedCommit": null,
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
@@ -168,10 +169,7 @@
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
   "localHead": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
-  "lastJournal": {
-    "path": "journal/000031-saved-research-coverage.json",
-    "commit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e"
-  },
+  "lastJournal": null,
   "releasedAt": "2026-11-30T06:04:39.026Z",
   "lastOwner": "Cody",
   "handoff": null

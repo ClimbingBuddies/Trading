@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Renew exchange calendars and repair bounded research collection
 
-Started (UTC): 2026-11-30T05:52:39.784Z
+Started (UTC): 2026-12-08T23:42:19.988Z
 
-Heartbeat (UTC): 2026-11-30T06:04:39.026Z
+Heartbeat (UTC): 2026-12-08T23:42:19.988Z
 
-Branch: n/a
+Branch: codex/calendar-collection-dec09
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: c76842c1b61480f4031a3f62aeaaaeb644ec0c8e
+Published commit: none verified
 
-State revision: 246
+State revision: 247
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
