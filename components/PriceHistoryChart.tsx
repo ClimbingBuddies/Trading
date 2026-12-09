@@ -122,6 +122,9 @@ export default function PriceHistoryChart({ symbol, data }: { symbol: string; da
   }, [range, symbol])
 
   const ordered = useMemo(() => visualPoints(points, range), [points, range])
+  // Recharts indexes visible ticks after skipping crowded labels.
+  const sessionDates = useMemo(() => new Set(ordered.filter(point => point.interval_code === '1day')
+    .map(point => point.observed_at)), [ordered])
 
   return (
     <div>
@@ -158,7 +161,7 @@ export default function PriceHistoryChart({ symbol, data }: { symbol: string; da
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
                 <XAxis
                   dataKey="observed_at"
-                  tickFormatter={(value, index) => axisTick(String(value), range === '1D' && ordered[index]?.interval_code === '1day' ? '1W' : range)}
+                  tickFormatter={(value) => axisTick(String(value), range === '1D' && sessionDates.has(String(value)) ? '1W' : range)}
                   minTickGap={range === '1D' ? 34 : 42}
                   fontSize={12}
                 />
