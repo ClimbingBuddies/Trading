@@ -7,12 +7,15 @@ export const dynamic = 'force-dynamic'
 
 function fmtDate(value: string | null) {
   if (!value) return '—'
+  // Session dates are UTC calendar days. Research cutoffs are already full timestamps.
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00Z' : value)
+  if (!Number.isFinite(date.getTime())) return 'Date unavailable'
   return new Intl.DateTimeFormat('en-AU', {
     timeZone: 'Australia/Perth',
     day: '2-digit',
     month: 'short',
     year: 'numeric',
-  }).format(new Date(`${value}T00:00:00Z`))
+  }).format(date)
 }
 
 function fmtScore(value: number | null) {
@@ -117,7 +120,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
                   ))}
                 </div>
               ) : <div className="emptyCompact">No supporting evidence rows are linked yet.</div>}
-            </section></> : <div className="emptyCompact">No AI Market Assessment is available for the latest production run. Technical and Convergence results remain independently visible above.</div>}
+            </section></> : <div className="emptyCompact">No published independent AI assessment is available for this instrument. Technical and Convergence results remain independently visible above.</div>}
           </>
         )}
       </div>
