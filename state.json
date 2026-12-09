@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 265,
+  "revision": 266,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -18,8 +18,8 @@
     "supabase"
   ],
   "startedAt": "2026-12-09T23:15:17.267Z",
-  "heartbeatAt": "2026-12-09T23:15:17.267Z",
-  "localChanges": "clean",
+  "heartbeatAt": "2026-12-09T23:15:59.058Z",
+  "localChanges": "unknown-editing",
   "branch": "codex/watched-research-dec10",
   "publishedCommit": null,
   "stableIntegration": null,
