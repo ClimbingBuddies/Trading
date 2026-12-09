@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 259,
+  "revision": 260,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -17,10 +17,10 @@
     "automation"
   ],
   "startedAt": "2026-12-09T06:01:05.958Z",
-  "heartbeatAt": "2026-12-09T06:12:24.549Z",
-  "localChanges": "unpublished",
+  "heartbeatAt": "2026-12-09T06:16:44.506Z",
+  "localChanges": "clean",
   "branch": "codex/research-coverage-dec09",
-  "publishedCommit": null,
+  "publishedCommit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",

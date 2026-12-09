@@ -8,14 +8,14 @@ Task: Explain missing research, align history eligibility and recover ASX source
 
 Started (UTC): 2026-12-09T06:01:05.958Z
 
-Heartbeat (UTC): 2026-12-09T06:12:24.549Z
+Heartbeat (UTC): 2026-12-09T06:16:44.506Z
 
 Branch: codex/research-coverage-dec09
 
-Local changes at last observation: unpublished
+Local changes at last observation: clean
 
-Published commit: none verified
+Published commit: 0d1a536c5f340a0504fdf104a5bacb593eadecb2
 
-State revision: 259
+State revision: 260
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
