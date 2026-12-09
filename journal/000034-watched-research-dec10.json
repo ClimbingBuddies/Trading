@@ -1,0 +1,89 @@
+{
+  "description": "Integrated PRs #81 and #82. Show independent dated observations even during price holds. Prioritize open and watched work and retain per-share assessments across partial runs. Fixed full cutoff timestamp and chart session labels after production checks.",
+  "databaseAndApi": "20261209231643_company_research_updates.sql applied as company_research_updates. Added company_research_updates_v1(uuid) and latest_instrument_assessment_v1(uuid). Market trend points include interval_code.",
+  "decisions": [
+    "Permanent signed-in projection over service-only research without ledger fields. Existing public assessment policies remain in force.",
+    "No provider switch, schedule edits, analytical rule changes or replacement decisions."
+  ],
+  "risks": [
+    "Background coverage can be deferred. Security advisor notes the intentional signed-in definer projection. Signed-in mobile experience was not manually exercised."
+  ],
+  "tests": [
+    {
+      "command": "node --test tests/*.test.mjs",
+      "result": "passed",
+      "scope": "511 passing before the final timestamp follow-up"
+    },
+    {
+      "command": "node --test tests/assessment-page-date.test.mjs tests/company-updates.test.mjs",
+      "result": "passed",
+      "scope": "Actual page date render and updates visibility, errors and viewer changes"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed",
+      "scope": "Production compile, types and palette"
+    },
+    {
+      "command": "node scripts/test-company-research-updates.mjs",
+      "result": "passed",
+      "scope": "Real SEC-001 grants, scheduled RLS, permanent sign-in, filtering and cap fixtures"
+    },
+    {
+      "command": "node scripts/test-daily-reviewer-preflight.mjs and node scripts/test-research-collection-order.mjs",
+      "result": "passed",
+      "scope": "Preflight and stable priority paging"
+    },
+    {
+      "command": "Production domain and database checks",
+      "result": "passed",
+      "scope": "Release SHA, rendered US and ASX assessment pages, price intervals, scoped grants and projection"
+    }
+  ],
+  "outstanding": [
+    "Inspect scheduled research, publication and tracker independently. Provider storage and display rights still constrain history. Do not infer unattended acceptance from deployment."
+  ],
+  "recovery": "Restore the pre-change UI at 2565df9 and revert PRs #82 and #81 through normal integration. After checking dependencies, separately revoke the new readers if needed. Preserve existing records.",
+  "sequence": 34,
+  "timestamp": "2026-12-09T23:45:15.951Z",
+  "author": "Cody",
+  "taskId": "watched-research-dec10",
+  "commit": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+  "baseCommit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+  "branch": "codex/watched-research-dec10",
+  "files": [
+    "app/api/market-trend/[symbol]/route.ts",
+    "app/assessments/[symbol]/page.tsx",
+    "app/markets/[symbol]/page.tsx",
+    "automation/daily-market-assessment.md",
+    "components/CompanyUpdates.module.css",
+    "components/CompanyUpdates.tsx",
+    "components/PriceHistoryChart.tsx",
+    "components/SharedDecisionWorkspace.tsx",
+    "components/SharedResearchRecommendations.tsx",
+    "components/WatchlistsClient.tsx",
+    "documentation/pipelines/research-source-recovery.md",
+    "lib/dashboard.ts",
+    "scripts/daily-reviewer-preflight.sql",
+    "scripts/research-collection-order.sql",
+    "scripts/test-company-research-updates.mjs",
+    "scripts/test-daily-reviewer-preflight.mjs",
+    "scripts/test-research-collection-order.mjs",
+    "supabase/migrations/20261209231643_company_research_updates.sql",
+    "tests/assessment-page-date.test.mjs",
+    "tests/company-updates.test.mjs",
+    "tests/decision-research-delivery.test.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+    "locallyTested": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+    "remotelyPublished": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}

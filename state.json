@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 273,
+  "revision": 274,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -18,7 +18,7 @@
     "supabase"
   ],
   "startedAt": "2026-12-09T23:15:17.267Z",
-  "heartbeatAt": "2026-12-09T23:42:40.528Z",
+  "heartbeatAt": "2026-12-09T23:45:15.951Z",
   "localChanges": "clean",
   "branch": "codex/watched-research-dec10",
   "publishedCommit": "ef6aab038a3fc8817baa715a21562c49d861d15d",
@@ -30,13 +30,6 @@
   },
   "warningIssue": 39,
   "journal": [
-    {
-      "sequence": 14,
-      "path": "journal/000014-asx-technical-integration.json",
-      "taskId": "asx-technical-integration",
-      "commit": "82a9fba504ce7e2f5c290a3e0ed6833c43964fb0",
-      "description": "Completed ASX Technical source/calculation integration, scheduled runner and post-ingestion routing; deployed and verified"
-    },
     {
       "sequence": 15,
       "path": "journal/000015-yahoo-decimal-normalization.json",
@@ -169,12 +162,22 @@
       "taskId": "research-coverage-dec09",
       "commit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
       "description": "PR 80 integrated at 2565df942bb0b41d04f466ed88b46dcbeacb737e. Watchlists and Decision Lab serve dated research reasons. Both affected ASX instruments passed the following scheduled"
+    },
+    {
+      "sequence": 34,
+      "path": "journal/000034-watched-research-dec10.json",
+      "taskId": "watched-research-dec10",
+      "commit": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+      "description": "Integrated PRs #81 and #82. Show independent dated observations even during price holds. Prioritize open and watched work and retain per-share assessments across partial runs. Fixe"
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
   "localHead": "fe1a646d64196ba3a2d4174d0b7ff75b4b845e07",
-  "lastJournal": null,
+  "lastJournal": {
+    "path": "journal/000034-watched-research-dec10.json",
+    "commit": "ef6aab038a3fc8817baa715a21562c49d861d15d"
+  },
   "releasedAt": "2026-12-09T23:04:44.930Z",
   "lastOwner": "Cody",
   "handoff": null
