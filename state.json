@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 268,
+  "revision": 269,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -18,10 +18,10 @@
     "supabase"
   ],
   "startedAt": "2026-12-09T23:15:17.267Z",
-  "heartbeatAt": "2026-12-09T23:32:10.184Z",
-  "localChanges": "unpublished",
+  "heartbeatAt": "2026-12-09T23:35:07.893Z",
+  "localChanges": "clean",
   "branch": "codex/watched-research-dec10",
-  "publishedCommit": null,
+  "publishedCommit": "90980d6a0a1c609d010dbff66bc9eba239e5f305",
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
