@@ -1,7 +1,7 @@
 # Daily External Opinion Review
 
-**Specification version:** 1.2 (coverage rotation and observed stopping conditions)
-**Last updated:** 30 November 2026
+**Specification version:** 1.3 (bounded collection pages and durable same-date retries)
+**Last updated:** 9 December 2026
 **System:** Discover Boulders Markets / Trading  
 **Repository:** `ClimbingBuddies/Trading`  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`  
@@ -35,7 +35,7 @@ Use the returned `review_id` for the whole run.
 
 If `already_complete = true`, do not repeat research or insert rows. Report the persisted completed review and stop.
 
-A failed/partial same-date retry must reuse the same review row and increment its attempt count. Do not create a second scheduled review for the same date.
+A failed/partial same-date retry must reuse the same review row and increment its attempt count. Before a same-date retry, verify that the deployed preparation helper preserves the scheduled review ledger. If this cannot be verified, stop the retry. A running review requires the existing overlap and recovery checks. Reconcile saved same-date results before resuming the first unfinished pair.
 
 ## 2. Scope
 

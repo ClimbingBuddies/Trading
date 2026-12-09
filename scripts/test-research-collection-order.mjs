@@ -3,7 +3,23 @@ import {readFile} from 'node:fs/promises';
 const {PGlite}=await import(process.env.PGLITE_MODULE||'@electric-sql/pglite');
 const db=new PGlite();
 const sql=await readFile('scripts/research-collection-order.sql','utf8');
-const order=async()=>(await db.query(sql)).rows;
+const pagedSql=sql.replace('0::integer as after_position, null::text as expected_order_hash',
+  '$1::integer as after_position, $2::text as expected_order_hash');
+const page=async(offset=0,hash=null)=>(await db.query(pagedSql,[offset,hash])).rows[0];
+async function order() {
+  const rows=[];
+  let cursor=0, hash=null;
+  do {
+    const result=await page(cursor,hash);
+    assert.equal(result.status,'OK');
+    assert.ok(result.pairs.length<=4);
+    rows.push(...result.pairs);
+    if(result.next_position===result.total_pairs) return rows;
+    assert.ok(result.next_position>cursor);
+    cursor=result.next_position;
+    hash=result.order_hash;
+  } while(true);
+}
 try {
   await db.exec(`
     create table instruments(id int primary key, is_active boolean);
@@ -36,5 +52,22 @@ try {
   await visit('verified_material',[]);
   assert.deepEqual(await background(),[2,1]);
   assert.equal((await order()).length,8);
+  const firstPage=await page();
+  assert.deepEqual(await page(),firstPage);
+  assert.equal((await page(-1)).status,'INVALID_POSITION');
+  assert.equal((await page(9)).status,'INVALID_POSITION');
+  assert.equal((await page(4)).status,'ORDER_CHANGED');
+  assert.deepEqual((await page(8,firstPage.order_hash)).pairs,[]);
+  await db.exec('insert into watchlist_items values(1)');
+  const drift=await page(4,firstPage.order_hash);
+  assert.equal(drift.status,'ORDER_CHANGED');
+  assert.deepEqual(drift.pairs,[]);
+  await db.exec("insert into instruments select n,true from generate_series(6,60) n; insert into opinion_sources values(4,'c',true),(5,'d',true),(6,'e',true)");
+  const all=await order();
+  assert.equal(all.length,295);
+  assert.equal(new Set(all.map(r=>[r.instrument_id,r.source_key].join('/'))).size,295);
+  assert.deepEqual(all.map(r=>r.position),Array.from({length:295},(_,i)=>i+1));
+  await db.exec('update opinion_sources set is_active=false');
+  assert.deepEqual(await order(),[]);
   console.log('PASS actual SQL rotates successive visits, preserves priority rounds and ignores absent, malformed and unvisited history');
 } finally {await db.close();}

@@ -34,7 +34,27 @@ with recent_reviews as (
   from active_scope i cross join public.opinion_sources s
   left join history h on h.source_id = s.id and h.instrument_id = i.id::text
   where s.is_active
+), numbered as (
+  select source_key, instrument_id, priority,
+         row_number() over (order by turn, priority, last_visit nulls first, source_key, instrument_id) as position
+  from work
+), signature as (
+  select count(*) as total_pairs,
+         md5(coalesce(string_agg(jsonb_build_array(source_key, instrument_id, priority)::text, chr(10) order by position), '')) as order_hash
+  from numbered
+), request as (
+  select 0::integer as after_position, null::text as expected_order_hash
+), page as (
+  select s.*, r.after_position,
+         case when r.after_position is null or r.after_position < 0 or r.after_position > s.total_pairs then 'INVALID_POSITION'
+              when (r.after_position > 0 or r.expected_order_hash is not null)
+                   and r.expected_order_hash is distinct from s.order_hash then 'ORDER_CHANGED'
+              else 'OK' end as status
+  from signature s cross join request r
 )
-select source_key, instrument_id, priority, last_visit, turn
-from work
-order by turn, priority, last_visit nulls first, source_key, instrument_id;
+select p.status, p.order_hash, p.total_pairs,
+       case when p.status = 'OK' then least(p.after_position::bigint + 4, p.total_pairs) end as next_position,
+       coalesce((select jsonb_agg(to_jsonb(n) order by n.position)
+                 from numbered n where p.status = 'OK' and n.position > p.after_position
+                   and n.position <= p.after_position::bigint + 4), '[]'::jsonb) as pairs
+from page p;

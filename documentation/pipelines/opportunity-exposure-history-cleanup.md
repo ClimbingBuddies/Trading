@@ -41,12 +41,12 @@ The historical worker may temporarily activate a supporting row only because the
 
 Before any new Tiingo data is persisted, verify the current Tiingo plan and current Tiingo Terms of Use.
 
-As of 02 September 2026, Tiingo's current Terms state that Starter and trial plans may process Tiingo Data only transiently and may not persist it in durable storage. Eligible paid plans may persist data subject to their terms.
+The [Tiingo terms dated 3 December 2026](https://www.tiingo.com/tos/) distinguish storage from AI usage. Section 1.6(a) restricts Starter/trial use to transient processing of raw and derived data. Section 1.7 distinguishes qualifying inference from using Tiingo data to evaluate AI/model performance, which requires separate enterprise rights for this platform's generative AI evaluation. The exception for internal non-generative predictive model validation does not cover that use. A paid storage entitlement alone cannot clear that evaluation gate. Account-specific grants and effective notice may differ. No such grant was evidenced in the 9 December review. Keep these gates separate when reviewing a replacement feed.
 
 Therefore:
 
 - provider identity/mapping work may proceed without a data pull;
-- if the account is confirmed Starter/trial, **do not persist new Tiingo raw OHLC/history**;
+- if the account is confirmed Starter/trial, **do not persist new raw or derived Tiingo data**;
 - if the account plan is unverified, treat new persistent Tiingo ingestion as `BLOCKED_LICENSE_VERIFICATION` rather than assuming permission;
 - only begin/resume persistent Tiingo pulls after an eligible paid-plan persistence right is verified;
 - do not delete existing stored Tiingo data automatically. Any retention/remediation decision is a separate Owner action after plan/terms review.
