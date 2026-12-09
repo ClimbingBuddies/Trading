@@ -8,7 +8,7 @@ const source=fs.readFileSync(new URL('../components/WatchlistsClient.tsx',import
 const js=ts.transpileModule(source+'\nexport {savedAction,currentPlan,validRecommendations,WatchlistWorkspace};',{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
 function boundary(react={},client={}) {
  const exports={};const jsx=(_type,props)=>props;
- vm.runInNewContext(js,{exports,require:name=>name==='react'?react:name.includes('watchlist-recommendations')?mechanics:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:name==='react/jsx-runtime'?{jsx,jsxs:jsx}: {default:{}},Set,Map,Date,Number,AbortController});return exports;
+ vm.runInNewContext(js,{exports,require:name=>name.includes('ResearchUpdateGap')?{default:name,useResearchGaps:()=>new Map()}:name==='react'?react:name.includes('watchlist-recommendations')?mechanics:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:name==='react/jsx-runtime'?{jsx,jsxs:jsx}: {default:{}},Set,Map,Date,Number,AbortController});return exports;
 }
 const api=boundary();
 const view=()=>({assessment_id:'a',instrument_id:'i',rating:'Hold',assessment_date:'2026-10-07',created_at:'2026-10-07T03:00:00Z',summary:'Saved thesis',key_risks:'Saved risks',model_version:'model',ai_action:'WAIT',source_kind:'RESEARCH_ONLY',source_cutoff:'2026-10-07T02:00:00Z',saved_record_id:'r',measurement_blocker:'No verified benchmark/session attribution.'});

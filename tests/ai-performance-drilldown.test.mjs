@@ -9,7 +9,7 @@ function render(file,fn,props={},states=[],client={}) {
  const react={useId:()=> 'test',useState:value=>{const n=index++;return [n in states?states[n]:value,v=>writes.push({n,value:v})]},useEffect:f=>effects.push(f),useCallback:f=>f,useRef:value=>({current:refs++===0?modal:value})};
  const source=fs.readFileSync(new URL('../components/'+file+'.tsx',import.meta.url),'utf8');
  const js=ts.transpileModule(source+(fn==='DecisionDrawer'?'\nexport {DecisionDrawer};':''),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
- const exports={};vm.runInNewContext(js,{exports,require:name=>name==='react'?react:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'fragment'}:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:{default:name,useSharedResearchRecommendations:()=>({payload:{items:[]},loading:false,error:''})},Set,Map,Date,Number,crypto:{randomUUID:()=> 'request'}});
+ const exports={};vm.runInNewContext(js,{exports,require:name=>name==='react'?react:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'fragment'}:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:{default:name,useResearchGaps:()=>new Map(),useSharedResearchRecommendations:()=>({payload:{items:[]},loading:false,error:''})},Set,Map,Date,Number,crypto:{randomUUID:()=> 'request'}});
  return {tree:exports[fn](props),effects,writes,modal};
 }
 function nodes(tree,predicate=()=>true) { const found=[];function visit(n){if(Array.isArray(n)){n.forEach(visit);return;}if(n&&typeof n==='object'&&n.props){if(predicate(n))found.push(n);visit(n.props.children);}}visit(tree);return found; }

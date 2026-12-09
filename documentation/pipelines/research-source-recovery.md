@@ -50,6 +50,12 @@ An issuer's announcements page can embed a table whose HTML lists the oldest row
 
 Hash the complete original bytes with a capable authorized reader. Keep the publication time separate from the database receipt time. For an eligible new assessment, save the verified receipt before freezing the cutoff and link it to the assessment's evidence. A matching historical hash establishes that old document's identity. More recent announcements still need their own materiality and source checks.
 
+### Recover an oversized issuer original
+
+For an unchanged issuer document that exceeds the hosted reader limit, first check the protected source receipts for the exact original HTTPS URL and publication time. Confirm the issuer index still identifies that document. Use only a previously verified full-byte digest with matching provenance and a verified substantive summary, available before the new cutoff. Treat multiple receipts for identical bytes as one source. If the URL can change, the digest conflicts or a claim needs unseen pages, require fresh full verification. Reuse the exact saved summary and receipt link for supported claims. Record the current reader limitation and review newer announcements independently.
+
+On 9 December, independent full-file verification of the 3 December WA1 Luni presentation matched the original URL, publication time and SHA256 in both earlier receipts. All 33 pages were readable. The issuer index links to the same immutable announcement identifier. Use the verified dated evidence above for that presentation where still applicable. Check subsequent filings and current materiality before a new assessment. Never move a frozen cutoff.
+
 ## Source-specific collection
 
 - **Official company:** follow the issuer's current announcement/financial-report page and its actual document links. Some issuer sites use a linked WebLink feed and return a PDF after an ASPX redirect. Treat discovery, document fetch and evidence validation as separate steps. Do not guess headline IDs or globally approve WebLink domains.

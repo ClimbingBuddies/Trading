@@ -8,25 +8,27 @@ import SharedDecisionWorkspace from './SharedDecisionWorkspace'
 
 export default function DecisionLabClient() {
   const router = useRouter()
-  const [signedIn, setSignedIn] = useState<boolean | null>(null)
+  const [viewerId, setViewerId] = useState<string | false | null>(null)
 
   useEffect(() => {
     const client = getBrowserSupabase()
     let active = true
+    let sessionChanged = false
     void client.auth.getSession().then(({ data, error }) => {
-      if (active) setSignedIn(!error && !!data.session?.user && !data.session.user.is_anonymous)
+      if (active && !sessionChanged) setViewerId(!error && data.session?.user && !data.session.user.is_anonymous ? data.session.user.id : false)
     })
     const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
-      if (active) setSignedIn(!!session?.user && !session.user.is_anonymous)
+      sessionChanged = true
+      if (active) setViewerId(session?.user && !session.user.is_anonymous ? session.user.id : false)
     })
     return () => { active = false; listener.subscription.unsubscribe() }
   }, [])
 
   useEffect(() => {
-    if (signedIn === false) router.replace('/login?next=/decision-lab')
-  }, [router, signedIn])
+    if (viewerId === false) router.replace('/login?next=/decision-lab')
+  }, [router, viewerId])
 
-  if (signedIn !== true) return <section aria-live="polite"><h1>Decision Lab</h1><p>{signedIn === null ? 'Checking your session…' : 'Taking you to sign in…'}</p></section>
+  if (!viewerId) return <section aria-live="polite"><h1>Decision Lab</h1><p>{viewerId === null ? 'Checking your session…' : 'Taking you to sign in…'}</p></section>
 
   return <>
     <header>
@@ -34,6 +36,6 @@ export default function DecisionLabClient() {
       <p>Shared AI calls and paper results are published once for all signed-in accounts. Choose “My watched shares” below to see the instruments you follow.</p>
       <p><Link href="/watchlists">Choose shares to track in Watchlists →</Link></p>
     </header>
-    <SharedDecisionWorkspace />
+    <SharedDecisionWorkspace key={viewerId} />
   </>
 }
