@@ -1,21 +1,21 @@
 {
   "protocol": 1,
-  "revision": 254,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "9eb34238-b83d-454a-a489-fce04d9789c3",
-  "taskId": "calendar-collection-dec09",
-  "task": "Renew exchange calendars and repair bounded research collection",
+  "revision": 255,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "Calendar artifacts",
     " collection contract and provider review"
   ],
   "startedAt": "2026-12-08T23:42:19.988Z",
-  "heartbeatAt": "2026-12-09T00:07:00.123Z",
-  "localChanges": "clean",
-  "branch": "codex/calendar-collection-dec09",
+  "heartbeatAt": "2026-12-09T00:07:22.560Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
   "stableIntegration": null,
   "production": {
@@ -173,7 +173,7 @@
     "path": "journal/000032-calendar-collection-dec09.json",
     "commit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a"
   },
-  "releasedAt": "2026-11-30T06:04:39.026Z",
+  "releasedAt": "2026-12-09T00:07:22.560Z",
   "lastOwner": "Cody",
   "handoff": null
 }
