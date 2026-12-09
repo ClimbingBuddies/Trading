@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 252,
+  "revision": 253,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -13,10 +13,10 @@
     " collection contract and provider review"
   ],
   "startedAt": "2026-12-08T23:42:19.988Z",
-  "heartbeatAt": "2026-12-08T23:59:28.818Z",
-  "localChanges": "unpublished",
+  "heartbeatAt": "2026-12-09T00:00:55.017Z",
+  "localChanges": "clean",
   "branch": "codex/calendar-collection-dec09",
-  "publishedCommit": "62943f530383a50d672d6d3f519de705854f10f7",
+  "publishedCommit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
