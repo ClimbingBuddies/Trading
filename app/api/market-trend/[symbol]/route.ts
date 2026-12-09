@@ -44,7 +44,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ symb
 
   let query = supabase
     .from('market_observations')
-    .select('observed_at,open,high,low,close,volume,currency_code')
+    .select('observed_at,interval_code,open,high,low,close,volume,currency_code')
     .eq('instrument_id', instrumentRes.data.id)
     .not('close', 'is', null)
     .order('observed_at', { ascending: false })
@@ -85,6 +85,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ symb
     volume: volume || null,
     change,
     change_percent: changePercent,
-    points: rows.map((row) => ({ observed_at: row.observed_at, close: Number(row.close) })),
+    points: rows.map((row) => ({ observed_at: row.observed_at, interval_code: row.interval_code, close: Number(row.close) })),
   })
 }

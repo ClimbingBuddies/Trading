@@ -225,6 +225,12 @@ function marketDataStatus(sessionStatus: MarketSessionStatus, ageMinutes: number
   return 'stale'
 }
 
+async function getLatestInstrumentAssessment(instrumentId: string) {
+  const result = await getSupabase().rpc('latest_instrument_assessment_v1', { p_instrument_id: instrumentId }).maybeSingle()
+  if (result.error) throw result.error
+  return result.data as { assessment_id: string; source_cutoff: string } | null
+}
+
 async function getLatestProductionMarketRun(): Promise<MarketRun | null> {
   const supabase = getSupabase()
   const result = await supabase
@@ -512,11 +518,11 @@ export async function getMarketDetail(symbol: string) {
   const [observationsRes, latestRun, exposuresRes] = await Promise.all([
     supabase
       .from('market_observations')
-      .select('id,open,high,low,close,volume,currency_code,observed_at,loaded_at')
+      .select('id,interval_code,open,high,low,close,volume,currency_code,observed_at,loaded_at')
       .eq('instrument_id', instrumentRes.data.id)
       .order('observed_at', { ascending: false })
       .limit(200),
-    getLatestProductionMarketRun(),
+    getLatestInstrumentAssessment(instrumentRes.data.id),
     supabase
       .from('opportunity_theme_all_exposures')
       .select('theme_id,exposure_type,exposure_score,rationale')
@@ -535,7 +541,7 @@ export async function getMarketDetail(symbol: string) {
       .from('gpt_market_assessments')
       .select('assessment_id,assessment_date,rating,confidence,score,summary')
       .eq('instrument_id', instrumentRes.data.id)
-      .eq('run_id', latestRun.run_id)
+      .eq('assessment_id', latestRun.assessment_id)
       .maybeSingle()
 
     if (assessmentRes.error) throw assessmentRes.error
@@ -612,6 +618,7 @@ export async function getMarketDetail(symbol: string) {
 
   return {
     instrument: instrumentRes.data,
+    sourceCutoff: latestRun?.source_cutoff ?? null,
     observations: observationsRes.data ?? [],
     latestAssessment,
     opportunityThemes,
@@ -702,7 +709,7 @@ export async function getAssessmentDetail(symbol: string) {
   if (instrumentRes.error) throw instrumentRes.error
   if (!instrumentRes.data) return null
 
-  const latestRun = await getLatestProductionMarketRun()
+  const latestRun = await getLatestInstrumentAssessment(instrumentRes.data.id)
   const convergenceMap = await getLatestConvergenceMap([instrumentRes.data.id])
   let assessment = null
   let evidence: Record<string, unknown>[] = []
@@ -712,7 +719,7 @@ export async function getAssessmentDetail(symbol: string) {
       .from('gpt_market_assessments')
       .select('assessment_id,instrument_id,assessment_date,rating,confidence,score,summary,bull_case,bear_case,technical_view,macro_view,valuation_view,key_catalysts,key_risks,evidence_summary,methodology_version,created_at')
       .eq('instrument_id', instrumentRes.data.id)
-      .eq('run_id', latestRun.run_id)
+      .eq('assessment_id', latestRun.assessment_id)
       .maybeSingle()
 
     if (assessmentRes.error) throw assessmentRes.error
@@ -732,6 +739,7 @@ export async function getAssessmentDetail(symbol: string) {
 
   return {
     instrument: instrumentRes.data,
+    sourceCutoff: latestRun?.source_cutoff ?? null,
     assessment,
     convergence: convergenceMap.get(instrumentRes.data.id) ?? null,
     evidence,

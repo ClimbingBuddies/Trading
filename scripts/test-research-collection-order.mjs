@@ -65,6 +65,9 @@ try {
   await db.exec("insert into instruments select n,true from generate_series(6,60) n; insert into opinion_sources values(4,'c',true),(5,'d',true),(6,'e',true)");
   const all=await order();
   assert.equal(all.length,295);
+  assert.deepEqual(all.slice(0,5).map(row=>row.priority),Array(5).fill(0));
+  assert.deepEqual(all.slice(5,15).map(row=>row.priority),Array(10).fill(1));
+  assert.ok(all.slice(15).every(row=>row.priority===2));
   assert.equal(new Set(all.map(r=>[r.instrument_id,r.source_key].join('/'))).size,295);
   assert.deepEqual(all.map(r=>r.position),Array.from({length:295},(_,i)=>i+1));
   await db.exec('update opinion_sources set is_active=false');

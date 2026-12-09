@@ -36,7 +36,7 @@ with recent_reviews as (
   where s.is_active
 ), numbered as (
   select source_key, instrument_id, priority,
-         row_number() over (order by turn, priority, last_visit nulls first, source_key, instrument_id) as position
+         row_number() over (order by priority, turn, last_visit nulls first, source_key, instrument_id) as position
   from work
 ), signature as (
   select count(*) as total_pairs,

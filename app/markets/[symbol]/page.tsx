@@ -1,5 +1,7 @@
+import { olderAssessment } from '@/lib/watchlist-recommendations.mjs'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import CompanyUpdates from '@/components/CompanyUpdates'
 import PriceHistoryChart from '@/components/PriceHistoryChart'
 import { getMarketDetail } from '@/lib/dashboard'
 
@@ -64,7 +66,7 @@ export default async function MarketDetailPage({ params }: { params: Promise<{ s
     const latest = detail.observations[0] ?? null
     const chartData = detail.observations
       .filter((row) => typeof row.close === 'number')
-      .map((row) => ({ observed_at: row.observed_at, close: row.close }))
+      .map((row) => ({ observed_at: row.observed_at, interval_code: row.interval_code, close: row.close }))
 
     return (
       <div className="page">
@@ -79,12 +81,15 @@ export default async function MarketDetailPage({ params }: { params: Promise<{ s
         </header>
 
         <section className="kpiGrid detailKpis">
-          <article className="kpi"><span>Latest Price</span><strong className="number">{fmtNumber(latest?.close)}</strong><small>{latest?.currency_code?.trim() ?? detail.instrument.currency_code.trim()}</small></article>
-          <article className="kpi"><span>Latest Observation</span><strong>{fmt(latest?.observed_at ?? null)}</strong><small>Market timestamp</small></article>
+          <article className="kpi"><span>{latest?.interval_code === '1day' ? 'Daily close' : latest?.interval_code === 'quote' ? 'Last quote' : 'Last price'}</span><strong className="number">{fmtNumber(latest?.close)}</strong><small>{latest?.currency_code?.trim() ?? detail.instrument.currency_code.trim()}</small></article>
+          <article className="kpi"><span>{latest?.interval_code === '1day' ? 'Session date' : 'Latest observation'}</span><strong>{latest?.interval_code === '1day' ? fmtDate(latest.observed_at) : fmt(latest?.observed_at ?? null)}</strong><small>{latest?.interval_code === '1day' ? 'Trading day' : latest && olderAssessment(latest.observed_at) ? 'Over 72 hours old' : 'Perth time'}</small></article>
           <article className="kpi"><span>Loaded At</span><strong>{fmt(latest?.loaded_at ?? null)}</strong><small>Supabase ingestion time</small></article>
           <article className="kpi"><span>Asset Class</span><strong>{detail.instrument.asset_type}</strong><small>{detail.instrument.exchange_code}</small></article>
           <article className="kpi"><span>Assessment</span><strong>{detail.latestAssessment?.rating ?? '—'}</strong><small>{detail.latestAssessment ? `${detail.latestAssessment.confidence ?? '—'}% confidence` : 'No assessment yet'}</small></article>
         </section>
+
+        {detail.latestAssessment && <p className="contextText">Research through {fmt(detail.sourceCutoff)} Perth{olderAssessment(detail.sourceCutoff ?? undefined) && ' (older than 72 hours)'}</p>}
+        <CompanyUpdates instrumentId={detail.instrument.id} symbol={detail.instrument.symbol} />
 
         <section className="panel opportunityThemePanel">
           <div className="panelHeader">
@@ -127,7 +132,7 @@ export default async function MarketDetailPage({ params }: { params: Promise<{ s
         </section>
 
         <section className="panel">
-          <div className="panelHeader"><div><h2>Price History</h2><p className="panelHint">Select a period to view available Supabase market history.</p></div></div>
+          <div className="panelHeader"><div><h2>Price History</h2><p className="panelHint">Available observations can include both quotes and daily closes. Check the type in the table below.</p></div></div>
           <PriceHistoryChart symbol={detail.instrument.symbol} data={chartData} />
         </section>
 
@@ -135,13 +140,13 @@ export default async function MarketDetailPage({ params }: { params: Promise<{ s
           <div className="panelHeader"><div><h2>Recent Observations</h2><p className="panelHint">Most recent loaded market observations.</p></div><span className="contextText">{detail.observations.length} rows</span></div>
           <div className="tableScroll">
             <table>
-              <thead><tr><th>Observed At</th><th>Loaded At</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th><th>Currency</th></tr></thead>
+              <thead><tr><th>Observed At</th><th>Type</th><th>Loaded At</th><th>Open</th><th>High</th><th>Low</th><th>Price</th><th>Volume</th><th>Currency</th></tr></thead>
               <tbody>
                 {detail.observations.length ? detail.observations.slice(0, 20).map((row) => (
                   <tr key={row.id}>
-                    <td>{fmt(row.observed_at)}</td><td>{fmt(row.loaded_at)}</td><td className="numericCell">{fmtNumber(row.open)}</td><td className="numericCell">{fmtNumber(row.high)}</td><td className="numericCell">{fmtNumber(row.low)}</td><td className="numericCell"><strong>{fmtNumber(row.close)}</strong></td><td className="numericCell">{fmtNumber(row.volume)}</td><td>{row.currency_code?.trim() ?? '—'}</td>
+                    <td>{row.interval_code === '1day' ? fmtDate(row.observed_at) : fmt(row.observed_at)}</td><td>{row.interval_code === '1day' ? 'Daily close' : row.interval_code === 'quote' ? 'Quote' : row.interval_code}</td><td>{fmt(row.loaded_at)}</td><td className="numericCell">{fmtNumber(row.open)}</td><td className="numericCell">{fmtNumber(row.high)}</td><td className="numericCell">{fmtNumber(row.low)}</td><td className="numericCell"><strong>{fmtNumber(row.close)}</strong></td><td className="numericCell">{fmtNumber(row.volume)}</td><td>{row.currency_code?.trim() ?? '—'}</td>
                   </tr>
-                )) : <tr><td colSpan={8}><div className="tableEmpty">No observations have been loaded for this instrument yet.</div></td></tr>}
+                )) : <tr><td colSpan={9}><div className="tableEmpty">No observations have been loaded for this instrument yet.</div></td></tr>}
               </tbody>
             </table>
           </div>

@@ -1,0 +1,21 @@
+.feed {
+  margin-block: 16px;
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  background: var(--theme-panel);
+  color: var(--theme-text);
+  padding: clamp(12px, 2vw, 20px);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.feed h3, .feed h4 { margin: 0; line-height: 1.4; }
+.feed h3 { font-size: 17px; }
+.feed h4 { margin-top: 4px; font-size: 15px; }
+.feed p { max-width: 85ch; margin: 6px 0; }
+.feed article { border-top: 1px solid var(--theme-border); padding-block: 12px; }
+.feed .meta { color: var(--theme-muted); font-size: 12px; }
+.feed summary, .feed a { color: var(--theme-accent); cursor: pointer; }
+.feed summary { padding: 8px 0; font-weight: 600; }
+.feed a:hover { text-decoration: underline; }
+.feed :focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
