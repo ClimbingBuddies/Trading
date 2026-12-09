@@ -1,0 +1,72 @@
+{
+  "description": "Renewed both exchange calendars and repaired same-date research checkpoint loss and unbounded collection reads. Integrated PRs 78 and 79 on the approved operational branch.",
+  "databaseAndApi": "Imported new immutable Nasdaq and ASX calendar revisions together. Applied preserve_scheduled_research_checkpoints to the existing preparation function. Verified the source body and unchanged owner, grants and search path.",
+  "decisions": [
+    "Retain prior research, counters and scope history during scheduled retries. Rotate and page four pairs per request. No schedule or provider changes.",
+    "Keep separate Tiingo Starter persistence and generative AI evaluation rights gates. Do not buy an upgrade or replay old data."
+  ],
+  "risks": [
+    "A hosted stage must adopt the new collection contract before improvement in source coverage can be measured.",
+    "Raw session readiness is distinct from publication and eligible paper measurement."
+  ],
+  "tests": [
+    {
+      "command": "Calendar unit suites and PGlite readiness scenarios",
+      "result": "passed",
+      "scope": "30 unit tests and 37 database scenarios including retained revisions and fresh trust"
+    },
+    {
+      "command": "node scripts/test-research-collection-order.mjs and node scripts/test-research-prepare-retry.mjs",
+      "result": "passed",
+      "scope": "Independent review; 295 distinct pairs, order drift, retry and existing finalizer, permission retention"
+    },
+    {
+      "command": "Live table readback, bounded queue, scheduled watchdog",
+      "result": "passed",
+      "scope": "Both calendar expiries adopted at 08:00 Perth. New helper matched source exactly; first live page returned four pairs."
+    }
+  ],
+  "outstanding": [
+    "Verify genuine hosted source SHA, ledger progression and downstream fresh research publication. Trace one qualifying instrument to the authenticated Watchlist and Decision Lab. Keep measurement gated on verified provider rights."
+  ],
+  "recovery": "Calendar revisions are immutable; retain prior sessions and use the documented reviewed renewal procedure. To revert the preparation helper, suspend same-date retries, verify fingerprint and permissions, then restore only its previously reviewed function definition. Do not delete saved ledgers.",
+  "sequence": 32,
+  "timestamp": "2026-12-09T00:07:00.123Z",
+  "author": "Cody",
+  "taskId": "calendar-collection-dec09",
+  "commit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
+  "baseCommit": "c76842c1b61480f4031a3f62aeaaaeb644ec0c8e",
+  "branch": "codex/calendar-collection-dec09",
+  "files": [
+    "automation/daily-external-opinion-review.md",
+    "data/shared-market-calendars/asx-research-2026-20261209.json",
+    "data/shared-market-calendars/asx-research-2026-20261209.trust.json",
+    "data/shared-market-calendars/nasdaq-2026-reviewed-2026-12-09.json",
+    "data/shared-market-calendars/nasdaq-2026-reviewed-2026-12-09.trust.json",
+    "documentation/asx-research-calendar.md",
+    "documentation/pipelines/opportunity-exposure-history-cleanup.md",
+    "documentation/pipelines/research-source-recovery.md",
+    "documentation/shared-market-calendar.md",
+    "scripts/asx-research-readiness.sql",
+    "scripts/import-asx-research-calendar-20261209.sql",
+    "scripts/import-nasdaq-calendar-20261209.sql",
+    "scripts/research-collection-order.sql",
+    "scripts/test-asx-research-readiness.mjs",
+    "scripts/test-research-collection-order.mjs",
+    "scripts/test-research-prepare-retry.mjs",
+    "supabase/migrations/20261208235300_preserve_scheduled_research_checkpoints.sql",
+    "tests/asx-research-calendar.test.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
+    "locallyTested": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
+    "remotelyPublished": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}
