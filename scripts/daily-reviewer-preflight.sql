@@ -29,6 +29,11 @@ select i.id instrument_id,i.symbol,i.exchange_code,i.currency_code,i.is_active,
   case when p.provider_code='yahoo' then audit.rejected_count end yahoo_rejected_sessions,
   case when p.provider_code='yahoo' then audit.revalidation_state end yahoo_revalidation_state,
   a.assessment_id,a.assessment_date,a.created_at assessment_created_at,
+  a.analysis_cutoff_time as last_research_cutoff,
+  case when a.assessment_id is null then 'missing'
+    when a.analysis_cutoff_time is null or a.analysis_cutoff_time>a.completed_at then 'unverified'
+    when a.analysis_cutoff_time<statement_timestamp()-interval '72 hours' then 'stale'
+    else 'recent' end as research_age,
   coalesce(cfg.enabled,false) measurable_config_enabled,
   case when not (i.is_watched or i.has_open_shared_call) then 'not_in_shared_publication_scope'
     when i.is_active is not true then 'inactive_instrument'
@@ -90,7 +95,7 @@ left join lateral (
   order by s.started_at desc,s.id desc limit 1
 ) audit on true
 left join lateral (
-  select a.assessment_id,a.assessment_date,a.created_at
+  select a.assessment_id,a.assessment_date,a.created_at,r.analysis_cutoff_time,r.completed_at
   from public.gpt_market_assessments a join public.gpt_market_runs r on r.run_id=a.run_id
   where a.instrument_id=i.id and r.analysis_mode='scheduled'
     and r.status in ('partial','succeeded') and r.completed_at is not null
@@ -98,4 +103,7 @@ left join lateral (
     and a.technical_engine_input_used=false and a.methodology_version='independent-market-ai-v1'
   order by a.created_at desc,a.assessment_id limit 1
 ) a on true
-order by research_priority,i.id;
+-- Prioritize missing and oldest inputs within each tier. Never relax admission.
+order by research_priority,
+  case when a.analysis_cutoff_time<=a.completed_at then a.analysis_cutoff_time end nulls first,
+  i.id;

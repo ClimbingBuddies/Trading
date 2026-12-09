@@ -22,6 +22,7 @@ function load(name,{react=React,research}={}){
   const js=ts.transpileModule(source(name),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
   const exports={};
   vm.runInNewContext(js,{exports,Date:FixedDate,URL,console,require:specifier=>{
+    if(specifier==='./CompanyUpdates')return {default:()=>null};
     if(specifier==='react')return react;
     if(specifier==='react/jsx-runtime')return jsxRuntime;
     if(specifier.endsWith('.module.css'))return {default:styles};

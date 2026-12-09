@@ -34,7 +34,7 @@ try{
     create table provider_instruments(instrument_id uuid,provider_id uuid,is_active boolean);
     create table market_history_jobs(id bigint primary key,instrument_id uuid,status text,created_at timestamptz,private_error text);
     create table sync_runs(id uuid primary key,provider_id uuid,status text,started_at timestamptz,metadata jsonb);
-    create table gpt_market_runs(run_id uuid primary key,analysis_mode text,status text,completed_at timestamptz);
+    create table gpt_market_runs(run_id uuid primary key,analysis_mode text,status text,completed_at timestamptz,analysis_cutoff_time timestamptz);
     create table gpt_market_assessments(assessment_id uuid primary key,instrument_id uuid,run_id uuid,assessment_date date,
       created_at timestamptz,technical_engine_input_used boolean,methodology_version text,score numeric,confidence numeric,rating text,raw_text text);
     create table private.shared_decision_config(instrument_id uuid primary key,enabled boolean,verification_reference text);
@@ -68,7 +68,7 @@ try{
       (2,'${id(2)}','succeeded','2026-11-16T21:00Z','PRIVATE_JOB_ERROR'),
       (4,'${id(8)}','failed','2026-11-16T23:00Z','PRIVATE_JOB_ERROR'),
       (5,'${id(8)}','succeeded','2026-11-16T22:00Z','PRIVATE_JOB_ERROR');
-    insert into gpt_market_runs values('${id(200)}','scheduled','succeeded','2026-11-16T23:30Z');
+    insert into gpt_market_runs values('${id(200)}','scheduled','succeeded','2026-11-16T23:30Z','2026-11-16T22:00Z');
     insert into gpt_market_assessments values('${id(300)}','${id(2)}','${id(200)}','2026-11-16','2026-11-16T23:00Z',false,
       'independent-market-ai-v1',70,80,'Buy','PRIVATE_ASSESSMENT_RAW');
     alter table market_history_jobs add requested_end date,add coverage_end timestamptz,add sync_run_id uuid;
@@ -85,7 +85,7 @@ try{
     eq(rows.find(r=>r.instrument_id===id(8)).has_open_shared_call,true);
   });
   await check('open shared calls sort before watched instruments, then remaining active instruments',noop,rows=>{
-    eq(rows.map(r=>r.instrument_id),[4,6,8,2,3,10,1].map(id));
+    eq(rows.map(r=>r.instrument_id),[4,6,8,3,10,2,1].map(id));
     eq(rows.map(r=>r.research_priority),[0,0,0,1,1,1,2]);
   });
   await check('watched plus open status stays one row with open priority',()=>db.exec(`insert into watchlist_items values('${id(8)}','${id(99)}','PRIVATE_WATCH_NOTE')`),rows=>{
@@ -166,6 +166,9 @@ try{
   });
   for(const change of ["asset_type='forex'","exchange_code='OTC'","asset_type=null"])
     await check('unsupported watched route: '+change,()=>db.exec(`update instruments set ${change} where id='${id(2)}'`),(_,r)=>eq(r.publication_path,'publication_path_unsupported'));
+  await check('stale research uses the actual cutoff',()=>db.exec("update gpt_market_runs set analysis_cutoff_time='2026-11-13T23:59Z'"),(_,r)=>eq(r.research_age,'stale'));
+  await check('exactly 72 hours is recent',()=>db.exec("update gpt_market_runs set analysis_cutoff_time='2026-11-14T00:00Z'"),(_,r)=>eq(r.research_age,'recent'));
+  await check('cutoff after completion cannot be recent',()=>db.exec("update gpt_market_runs set analysis_cutoff_time='2026-11-16T23:31Z'"),(_,r)=>eq(r.research_age,'unverified'));
   await check('completed independent scheduled assessment is visible without raw analytical text',noop,(_,r)=>{
     eq(r.assessment_id,id(300));eq(new Date(r.assessment_date).toISOString().slice(0,10),'2026-11-16');
   });
@@ -188,7 +191,7 @@ try{
     eq(Object.keys(rows[0]).sort(),['instrument_id','symbol','exchange_code','currency_code','is_active','is_watched','has_open_shared_call','research_priority',
       'provider_code','daily_rows','first_date','last_date','last_loaded_at','active_mapping_count','history_status','history_requested_end','history_coverage_end',
       'history_audit_id','history_audit_status','history_audit_job_linked','yahoo_rejected_sessions','yahoo_revalidation_state','assessment_id','assessment_date',
-      'assessment_created_at','measurable_config_enabled','publication_path','data_status'].sort());
+      'assessment_created_at','research_age','last_research_cutoff','measurable_config_enabled','publication_path','data_status'].sort());
     for(const table of ['private.personal_candidates','private.personal_notes'])eq((await query('select has_table_privilege(current_user,$1,\'SELECT\') allowed',[table]))[0].allowed,false);
   });
   await check('empty shared inventory returns no rows even with personal candidate records',()=>db.exec('truncate instruments,watchlist_items,shared_decision_calls,shared_decision_outcomes'),rows=>eq(rows,[]));

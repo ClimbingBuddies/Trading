@@ -1,7 +1,7 @@
 # Daily Trading Market Assessment
 
-**Specification version:** 1.3 (bounded primary-source recovery; analytical methodology unchanged)
-**Last updated:** 19 November 2026
+**Specification version:** 1.4 (prioritize overdue research within each group)
+**Last updated:** 10 December 2026
 **System:** Discover Boulders Markets / Trading  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`
 
@@ -160,7 +160,7 @@ Query:
 
 Process only instruments that do not yet have a valid assessment row for that run.
 
-Process eligible open shared-call instruments first, then watched instruments, then the remaining active universe, with deterministic instrument-ID ordering within each group. Shared scope supplies priority only: never read personal notes, private decisions or existing call conclusions as research evidence. Record one concrete reason and recovery action for every remaining instrument; do not silently drop unsupported venues or stop after an arbitrary small sample. The canonical controller budget still applies.
+Process eligible open shared-call instruments first, then watched instruments, then the remaining active universe, in the order supplied by the daily reviewer preflight. Within each group, check missing and unverified research first, then oldest cutoff first with instrument ID as the tie-breaker. Recheck every prior blocker against current evidence. When a prerequisite recovers, resume that instrument in this eligible run before moving to the background group. Never rerun a completed assessment or move an existing cutoff. Shared scope supplies priority only: never read personal notes, private decisions or existing call conclusions as research evidence. Record one concrete reason and recovery action for every remaining instrument; do not silently drop unsupported venues or stop after an arbitrary small sample. The canonical controller budget still applies.
 
 If the run is interrupted, the next invocation must resume the same daily run and process only the missing instruments.
 

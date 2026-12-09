@@ -1,6 +1,6 @@
 # Research source collection and recovery
 
-**Execution contract:** 1.3, 9 December 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
+**Execution contract:** 1.4, 10 December 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
 
 The daily controller, External Opinion and independent Market research must read this file at the same resolved GitHub commit before collection. Use only tools actually available in that invocation. A local operator's successful fetch does not prove the hosted task can fetch the same document.
 
@@ -13,7 +13,7 @@ The daily controller, External Opinion and independent Market research must read
 
 ## Work through the frozen scope
 
-At External Opinion preparation, run the read-only [collection order](../../scripts/research-collection-order.sql) from this invocation's exact commit. Intersect it with the frozen active instruments and active sources, and reconcile membership before collection. The order rotates across source families and priority groups, starting each group's least recently visited instrument first. Prior ledgers guide scheduling only. Verify each item's current identity, applicability and evidence afresh. On a permitted same-date retry, inspect the current review's ledger first and preserve its verified work and attempts. Never convert a prior day's visit into today's evidence.
+At External Opinion preparation, run the read-only [collection order](../../scripts/research-collection-order.sql) from this invocation's exact commit. Intersect it with the frozen active instruments and active sources, and reconcile membership before collection. Finish the open-call queue first, then watched shares, then background instruments. Within each tier rotate across source families, starting with the least recently visited instrument for that family. Preserve downstream time for eligible watched Market research and publication. A price-provider hold does not bar independent company-source collection. Prior ledgers guide scheduling only. Verify each item's current identity, applicability and evidence afresh. On a permitted same-date retry, inspect the current review's ledger first and preserve its verified work and attempts. Never convert a prior day's visit into today's evidence.
 
 The queue returns one row with up to four pairs. Start with the default request. Keep its `order_hash`, `total_pairs` and the frozen membership. Read one original document at a time, requesting only the relevant dated section/pages where the reader supports this. If a multi-item response is truncated, retry one item with a bounded response before counting it as blocked. Verify original bytes separately when the receipt requires a complete hash.
 

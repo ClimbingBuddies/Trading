@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import styles from './PriceHistoryChart.module.css'
 
-type Point = { observed_at: string; close: number }
+type Point = { observed_at: string; interval_code?: string; close: number }
 type RangeKey = '1D' | '1W' | '1M' | '3M' | '6M' | '1Y' | '5Y'
 
 type TrendPayload = {
@@ -158,22 +158,22 @@ export default function PriceHistoryChart({ symbol, data }: { symbol: string; da
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
                 <XAxis
                   dataKey="observed_at"
-                  tickFormatter={(value) => axisTick(String(value), range)}
+                  tickFormatter={(value, index) => axisTick(String(value), range === '1D' && ordered[index]?.interval_code === '1day' ? '1W' : range)}
                   minTickGap={range === '1D' ? 34 : 42}
                   fontSize={12}
                 />
                 <YAxis domain={['auto', 'auto']} fontSize={12} width={62} />
                 <Tooltip
-                  labelFormatter={(value) => new Intl.DateTimeFormat('en-AU', {
+                  labelFormatter={(value, payload) => new Intl.DateTimeFormat('en-AU', {
                     timeZone: 'Australia/Perth',
                     dateStyle: 'medium',
-                    timeStyle: range === '1D' || range === '1W' || range === '1M' ? 'short' : undefined,
+                    timeStyle: payload[0]?.payload?.interval_code !== '1day' && (range === '1D' || range === '1W' || range === '1M') ? 'short' : undefined,
                   }).format(new Date(String(value)))}
                 />
                 <Line
                   type="monotone"
                   dataKey="close"
-                  name="Close"
+                  name="Price"
                   stroke="var(--chart-1)"
                   strokeWidth={2}
                   dot={false}

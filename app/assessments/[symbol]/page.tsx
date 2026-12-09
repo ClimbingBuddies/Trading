@@ -1,3 +1,4 @@
+import { olderAssessment } from '@/lib/watchlist-recommendations.mjs'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAssessmentDetail } from '@/lib/dashboard'
@@ -52,6 +53,7 @@ export default async function AssessmentDetailPage({ params }: { params: Promise
             <p className="subtitle">{detail.instrument.instrument_name} · {detail.instrument.asset_type} · {detail.instrument.exchange_code}</p>
           </div>
         </header>
+        {assessment && <p className="contextText">Independent AI research through {fmtDate(detail.sourceCutoff)}{olderAssessment(detail.sourceCutoff ?? undefined) && ' (older than 72 hours)'}. Convergence uses its own saved inputs.</p>}
 
         {!assessment && !convergence ? (
           <div className="emptyStateLarge">
