@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 262,
+  "revision": 263,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -17,7 +17,7 @@
     "automation"
   ],
   "startedAt": "2026-12-09T06:01:05.958Z",
-  "heartbeatAt": "2026-12-09T23:02:29.646Z",
+  "heartbeatAt": "2026-12-09T23:04:29.762Z",
   "localChanges": "clean",
   "branch": "codex/research-coverage-dec09",
   "publishedCommit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
@@ -29,13 +29,6 @@
   },
   "warningIssue": 39,
   "journal": [
-    {
-      "sequence": 13,
-      "path": "journal/000013-technical-coverage-review.json",
-      "taskId": "technical-coverage-review",
-      "commit": "0edd77f029dd4e5e582352cc35d4fc142fd1c477",
-      "description": "Completed Technical coverage review; diagnostic and evidence merged through PR54 at f65307f62ece722cb5b2b08595723fc45446e287 with exact tree equality to reviewed feature 0edd77f029"
-    },
     {
       "sequence": 14,
       "path": "journal/000014-asx-technical-integration.json",
@@ -168,12 +161,22 @@
       "taskId": "calendar-collection-dec09",
       "commit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
       "description": "Renewed both exchange calendars and repaired same-date research checkpoint loss and unbounded collection reads. Integrated PRs 78 and 79 on the approved operational branch."
+    },
+    {
+      "sequence": 33,
+      "path": "journal/000033-research-coverage-dec09.json",
+      "taskId": "research-coverage-dec09",
+      "commit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+      "description": "PR 80 integrated at 2565df942bb0b41d04f466ed88b46dcbeacb737e. Watchlists and Decision Lab serve dated research reasons. Both affected ASX instruments passed the following scheduled"
     }
   ],
   "adoption": "Other developer enrollment and pre-existing local work not yet verified",
   "baseCommit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
   "localHead": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
-  "lastJournal": null,
+  "lastJournal": {
+    "path": "journal/000033-research-coverage-dec09.json",
+    "commit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2"
+  },
   "releasedAt": "2026-12-09T00:07:22.560Z",
   "lastOwner": "Cody",
   "handoff": null

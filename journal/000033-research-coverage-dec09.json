@@ -1,0 +1,71 @@
+{
+  "description": "PR 80 integrated at 2565df942bb0b41d04f466ed88b46dcbeacb737e. Watchlists and Decision Lab serve dated research reasons. Both affected ASX instruments passed the following scheduled date check. Reconciled verified oversized issuer evidence. Production app assets verified.",
+  "databaseAndApi": "research_blockers_and_history_eligibility installed. Viewer-scoped research_update_gaps_v1 with fixed categories and service history filters. Dispatcher drained, resumed and verified. One reviewed missing-session job completed.",
+  "decisions": [
+    "Hold non-ASX automatic history while storage rights are unverified. Preserve prior records and the independent quote schedule.",
+    "Issuer receipt reuse requires exact provenance, substantive evidence and fresh disclosure checks."
+  ],
+  "risks": [
+    "No confirmed substitute for stored shared US price research. The authenticated definer reader is intentionally restricted by session and saved instrument scope."
+  ],
+  "tests": [
+    {
+      "command": "node --test tests/*.test.mjs",
+      "result": "passed",
+      "scope": "509 passing including coordination and display tests"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed",
+      "scope": "Next production build"
+    },
+    {
+      "command": "PGlite queue and missing session scenarios",
+      "result": "passed",
+      "scope": "47 and 44 scenarios. Independent review confirmed owner separation and anonymous denial."
+    },
+    {
+      "command": "Production readback",
+      "result": "passed",
+      "scope": "Verified both deployed routes and new message assets, provider hold, overnight ASX activity and quote schedule."
+    }
+  ],
+  "outstanding": [
+    "Verify the next scheduled assessment and dashboard publication, and observe authenticated display. Assess alternative authorized history or independent source-only updates."
+  ],
+  "recovery": "Restore previous frontend 81f1a39af25d351228982199d2cb25188dfc22b1 if necessary. Use the operational runbook for reader revocation or separately authorized provider reactivation. Preserve all receipts.",
+  "sequence": 33,
+  "timestamp": "2026-12-09T23:04:29.762Z",
+  "author": "Cody",
+  "taskId": "research-coverage-dec09",
+  "commit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+  "baseCommit": "57ddf2090b10e9243af463d7c5450d8a72a3a74a",
+  "branch": "codex/research-coverage-dec09",
+  "files": [
+    "automation/daily-market-assessment.md",
+    "components/DecisionLabClient.tsx",
+    "components/ResearchUpdateGap.tsx",
+    "components/SharedDecisionWorkspace.tsx",
+    "components/WatchlistsClient.tsx",
+    "documentation/operational-runbook.md",
+    "documentation/pipelines/research-source-recovery.md",
+    "scripts/test-controller-history-queue.mjs",
+    "supabase/migrations/20261209060612_research_blockers_and_history_eligibility.sql",
+    "tests/ai-performance-drilldown.test.mjs",
+    "tests/compact-decision-lab.test.mjs",
+    "tests/decision-research-delivery.test.mjs",
+    "tests/watchlist-ai-coverage.test.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+    "locallyTested": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+    "remotelyPublished": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}
