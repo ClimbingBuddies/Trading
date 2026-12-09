@@ -1,6 +1,6 @@
 # Research source collection and recovery
 
-**Execution contract:** 1.2, 30 November 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
+**Execution contract:** 1.3, 9 December 2026. This changes collection and failure evidence, not analytical methodology, source approval or schedules.
 
 The daily controller, External Opinion and independent Market research must read this file at the same resolved GitHub commit before collection. Use only tools actually available in that invocation. A local operator's successful fetch does not prove the hosted task can fetch the same document.
 
@@ -14,6 +14,12 @@ The daily controller, External Opinion and independent Market research must read
 ## Work through the frozen scope
 
 At External Opinion preparation, run the read-only [collection order](../../scripts/research-collection-order.sql) from this invocation's exact commit. Intersect it with the frozen active instruments and active sources, and reconcile membership before collection. The order rotates across source families and priority groups, starting each group's least recently visited instrument first. Prior ledgers guide scheduling only. Verify each item's current identity, applicability and evidence afresh. On a permitted same-date retry, inspect the current review's ledger first and preserve its verified work and attempts. Never convert a prior day's visit into today's evidence.
+
+The queue returns one row with up to four pairs. Start with the default request. Keep its `order_hash`, `total_pairs` and the frozen membership. Read one original document at a time, requesting only the relevant dated section/pages where the reader supports this. If a multi-item response is truncated, retry one item with a bounded response before counting it as blocked. Verify original bytes separately when the receipt requires a complete hash.
+
+After each page, commit the observations and checkpoint the affected source families before requesting more. The source-result helper replaces its arguments. Under the existing exclusive stage claim, read the existing family metadata and counters, merge ledger entries by instrument ID, retain observations and attempt histories, and pass cumulative reconciled counters. Preserve other metadata. Mark unfinished families failed with the outstanding scope, then read back the saved ledger and counters. A lost response requires readback before another write. An incomplete checkpoint cannot advance the cursor.
+
+For the next request set `after_position` to the saved page's `next_position` and supply its hash in `expected_order_hash`. On a permitted retry, restart from the first page and reconcile against this review's saved entries. On `ORDER_CHANGED` or `INVALID_POSITION`, discard the old numeric cursor. Restart at zero with the newly computed order, reconcile frozen membership and skip only work confirmed in this review. Never combine an earlier position with a new hash. The last page is reached when next position equals total pairs. Publication and completion still require the full evidence checks.
 
 Continue from the next unfinished pair on each pass. Keep verified and exhausted pairs in the ledger. Each item retains its original two-alternative limit across passes. On a source-specific failure, continue independent sources. A small successful sample is not a stopping condition. At each pass check the actual clock, known tool limits and time needed to finalize and perform remaining eligible stages. Stop on completion or a concrete limiting condition. Save a private `collection_progress` object with actual start/stop times, elapsed time, passes, distinct attempted pairs, remaining pairs, and the observed stop reason (including the specific downstream work/time reserved if applicable). If the runtime interrupts before finalization, report the last durable checkpoint as unverified beyond that point. Do not claim the total time budget expired from a short stage duration alone.
 
@@ -73,6 +79,10 @@ The family result is `succeeded` only if every applicable instrument was checked
 Run `scripts/research-source-failures.sql` as a read-only diagnostic. It distinguishes saved partial output from source failure and missing collection telemetry. Historical records without this ledger remain unverified; do not invent retrospective attempts.
 
 The diagnostic also reports ledger outcome counts, malformed rows, distinct valid instrument UUIDs, duplicate rows and whether nonempty runtime capability metadata exists. It never returns raw capability text or treats metadata presence as proof of PDF support. Counts do not certify membership in the frozen run universe or evidence quality. A family with many `not_checked` rows needs collection-budget/scope recovery; a new reader alone is not established as the repair. Inspect the protected ledger for actual per-item failures and required actions. See the [30 November review](../operations/asx-measurement-research-review-20261130.md).
+
+## Preparation helper recovery
+
+The 9 December migration retains the scheduled review's family checkpoints and cumulative ingestion counters. Only a verified terminal partial/failed review is eligible for a same-date retry. If deployment or verification fails, suspend same-date retries. Fresh dates can continue through normal eligibility checks. For rollback, verify ownership, grants and the deployed function fingerprint, then restore only the original `prepare_review_v1(date,text)` definition from `20260824143500_fix_external_opinion_function_ambiguities.sql` under independent review. Keep same-date retries suspended while the old definition is active, because it clears family results. Preserve all review and evidence rows.
 
 ## Verification boundary
 
