@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Deliver verified company updates and prioritize stale watched research
 
-Started (UTC): 2026-12-09T06:01:05.958Z
+Started (UTC): 2026-12-09T23:15:17.267Z
 
-Heartbeat (UTC): 2026-12-09T23:04:44.930Z
+Heartbeat (UTC): 2026-12-09T23:15:17.267Z
 
-Branch: n/a
+Branch: codex/watched-research-dec10
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: 0d1a536c5f340a0504fdf104a5bacb593eadecb2
+Published commit: none verified
 
-State revision: 264
+State revision: 265
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
