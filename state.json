@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "revision": 274,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "ceb81221-f0da-4a2c-8a80-5695c7ed6d63",
-  "taskId": "watched-research-dec10",
-  "task": "Deliver verified company updates and prioritize stale watched research",
+  "revision": 275,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "automation",
     "scripts",
@@ -18,9 +18,9 @@
     "supabase"
   ],
   "startedAt": "2026-12-09T23:15:17.267Z",
-  "heartbeatAt": "2026-12-09T23:45:15.951Z",
-  "localChanges": "clean",
-  "branch": "codex/watched-research-dec10",
+  "heartbeatAt": "2026-12-09T23:45:32.256Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "ef6aab038a3fc8817baa715a21562c49d861d15d",
   "stableIntegration": null,
   "production": {
@@ -178,7 +178,7 @@
     "path": "journal/000034-watched-research-dec10.json",
     "commit": "ef6aab038a3fc8817baa715a21562c49d861d15d"
   },
-  "releasedAt": "2026-12-09T23:04:44.930Z",
+  "releasedAt": "2026-12-09T23:45:32.256Z",
   "lastOwner": "Cody",
   "handoff": null
 }
