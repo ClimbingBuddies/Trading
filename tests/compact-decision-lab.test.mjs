@@ -9,7 +9,7 @@ const dashboard=()=>({contractVersion:1,items:structuredClone(calls),blockedItem
 const status=()=>calls.map(c=>({callId:c.callId,eventId:c.original.id,status:'pending',actionReturn:null,asOf:null,blocker:null}));
 function load(file,append,states=[],research={payload:{items:researchItems},loading:false,error:''},client={}){
  let index=0;const writes=[],effects=[];const react={useId:()=> 'research',useState:v=>{const n=index++;return[n in states?states[n]:v,value=>writes.push({n,value})]},useEffect:f=>effects.push(f),useCallback:f=>f,useRef:v=>({current:v})};
- const source=fs.readFileSync(new URL('../components/'+file+'.tsx',import.meta.url),'utf8');const exports={};vm.runInNewContext(ts.transpileModule(source+'\n'+append,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>name==='react'?react:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'fragment'}:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:name.includes('SharedResearchRecommendations')?{default:name,useSharedResearchRecommendations:()=>research}:{default:name},Set,Map,Date,Number,crypto:{randomUUID:()=> 'request'}});return {exports,writes,effects};
+ const source=fs.readFileSync(new URL('../components/'+file+'.tsx',import.meta.url),'utf8');const exports={};vm.runInNewContext(ts.transpileModule(source+'\n'+append,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:name=>name.includes('ResearchUpdateGap')?{default:name,useResearchGaps:()=>new Map()}:name==='react'?react:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'fragment'}:name.includes('supabase-browser')?{getBrowserSupabase:()=>client}:name.includes('SharedResearchRecommendations')?{default:name,useSharedResearchRecommendations:()=>research}:{default:name},Set,Map,Date,Number,crypto:{randomUUID:()=> 'request'}});return {exports,writes,effects};
 }
 function render(options={}){
  const p=options.payload===undefined?dashboard():options.payload;const scope=options.scope||'all',h=options.horizon||5,page=options.page||{cursor:null,blocked:null},revision=options.revision||0;
@@ -40,7 +40,7 @@ test('dedicated Decision Lab route renders one shared workspace only after sign-
  assert.match(page, /<DecisionLabClient\s*\/>/);
  const source = fs.readFileSync(new URL('../components/DecisionLabClient.tsx', import.meta.url), 'utf8');
  const compiled = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX}}).outputText;
- for (const signedIn of [null, false, true]) {
+ for (const signedIn of [null, false, 'account-a', 'account-b']) {
   const exports = {}, effects = [], redirects = [];
   vm.runInNewContext(compiled, {exports, require: name => {
    if (name === 'react') return {useState: () => [signedIn, () => {}], useEffect: effect => effects.push(effect)};
@@ -49,10 +49,22 @@ test('dedicated Decision Lab route renders one shared workspace only after sign-
    return {default: name};
   }});
   const tree = exports.default();
-  assert.equal(nodes(tree, n => n.type === './SharedDecisionWorkspace').length, signedIn === true ? 1 : 0);
+  assert.equal(nodes(tree, n => n.type === './SharedDecisionWorkspace').length, signedIn ? 1 : 0);
+  if (signedIn) assert.equal(nodes(tree, n => n.type === './SharedDecisionWorkspace')[0].key, signedIn);
   assert.equal(nodes(tree, n => /(?:^|\/)PredictionWorkspace$|(?:^|\/)DecisionWorkspace$/.test(String(n.type))).length, 0);
   effects[1]();
   assert.deepEqual(redirects, signedIn === false ? ['/login?next=/decision-lab'] : []);
  }
 });
 test('pending blocker and unsafe or absent blocked code are rejected',()=>{const {exports}=render();for(const changes of [{blocker:'PINNED_EVIDENCE_REVISED'},{status:'blocked',blocker:null},{status:'blocked',blocker:'Private exception https://secret.example'}])assert.equal(exports.validActionStatus({contractVersion:1,horizon:5,items:[{...status()[0],...changes}]},5),false);assert.equal(exports.validActionStatus({contractVersion:1,horizon:5,items:[{...status()[0],status:'blocked',blocker:'PINNED_EVIDENCE_REVISED'}]},5),true);});
+
+test('scheduled gap explains an older record and disappears after a newer publication',async()=>{
+  const response={instrument_id:'stock-1',reason:'MISSING_SESSION',checked_at:'2026-12-09T00:55:00Z'};
+  const r=load('ResearchUpdateGap','',[],undefined,{rpc:async()=>({data:[response]})});
+  r.exports.useResearchGaps('scope');
+  r.effects[0]();
+  await new Promise(resolve=>setTimeout(resolve,0));
+  const gap=r.writes[0].value.gaps.get('stock-1');
+  assert.match(text(r.exports.default({gap,savedAt:'2026-12-08T23:00:00Z'})),/closing price was missing/);
+  assert.equal(r.exports.default({gap,savedAt:'2026-12-09T03:00:00Z'}),null);
+});

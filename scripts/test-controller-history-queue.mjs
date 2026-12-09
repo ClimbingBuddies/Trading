@@ -10,7 +10,7 @@ const db=new PGlite();
 const source=await readFile('supabase/migrations/20261117021821_align_daily_history_with_controller.sql','utf8');
 const baseline=(await readFile('scripts/history-queue-baseline.sql','utf8')).replaceAll('\r\n','\n');
 const rollbackSource=await readFile('scripts/rollback-controller-history-queue.sql','utf8');
-let release=source,scenarios=0,assertions=0;
+let release=source.replaceAll('\r\n','\n'),scenarios=0,assertions=0;
 const eq=(a,b,label)=>{assert.deepEqual(a,b,label);assertions++;};
 const uid=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
 const query=async(text,params=[])=>(await db.query(text,params)).rows;
@@ -128,6 +128,51 @@ try{
     'market_history.enqueue_daily_cohort_v1(boolean)','market_history.enqueue_asx_daily_jobs_v1()',
     'market_history.enqueue_job(text,text,text,uuid,text,integer,jsonb)'])
     console.log('Installed definition MD5 '+JSON.stringify({signature,digest:(await query('select md5(pg_get_functiondef($1::regprocedure)) digest',[signature]))[0].digest}));
+  await scenario('provider hold protects dispatch, claim and enrollment; research reasons stay scoped', async()=>{
+    const fixture = "SELECT 1 FROM public.market_history_jobs WHERE status='pending' AND next_attempt_at<=clock_timestamp()";
+    await db.query('update cron.job set command=$1,active=false where jobid=2',[fixture]);
+    await db.exec(`
+      create function cron.alter_job(job_id bigint,command text,active boolean default true) returns void language sql as $$
+        update cron.job set command=$2 where jobid=$1
+      $$;
+      create schema auth;
+      create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('test.viewer',true),'')::uuid $$;
+      create function auth.jwt() returns jsonb language sql as $$ select '{}'::jsonb $$;
+      create table gpt_market_runs(run_id uuid,analysis_mode text,status text,completed_at timestamptz,notes text);
+      create table gpt_market_assessments(run_id uuid,instrument_id uuid);
+      create table shared_research_recommendations(instrument_id uuid);
+      create table watchlists(id uuid,owner_user_id uuid);
+      alter table watchlist_items add column watchlist_id uuid;
+    `);
+    const migration=(await readFile('supabase/migrations/20261209060612_research_blockers_and_history_eligibility.sql','utf8'))
+      .replace('f48a6318be6459d80a38778cbb08a341',createHash('md5').update(fixture).digest('hex'));
+    await db.exec(migration);
+    eq(await enqueue(false),0);
+    await addJob(1,2);
+    const dispatch=(await cron()).find(job=>job.jobid===2).command;
+    eq(await query(dispatch),[]);
+    eq(await claim(),[]);
+    eq(await enqueue(true),4);
+    eq((await query(dispatch)).length,4);
+    eq((await claim())[0].instrument_id,uid(1));
+    eq((await queue()).find(row=>row.instrument_id===uid(2)).attempts,0);
+    const gaps='select instrument_id,reason from public.research_update_gaps_v1() order by instrument_id';
+    const report={market_run_id:uid(400),admission_ledger:[
+      {instrument_id:uid(1),eligibility:'blocked',blocker:'TIINGO_PERSISTENCE_DERIVED_OUTPUT_SHARING_RIGHTS_UNVERIFIED'},
+      {instrument_id:uid(2),eligibility:'blocked',blocker:'SOURCE_BODY_SIZE_LIMIT:private detail'},
+      {instrument_id:uid(8),eligibility:'blocked',blocker:'OTHER:private detail'}
+    ]};
+    await db.query("insert into gpt_market_runs values($1,'scheduled','partial',now(),$2)",[uid(400),'report\n'+JSON.stringify(report)+'\ntrailer']);
+    await db.exec(`insert into watchlists values('${uid(321)}','${uid(320)}');
+      update watchlist_items set watchlist_id='${uid(321)}' where instrument_id='${uid(2)}';
+      set local test.viewer='${uid(320)}'`);
+    eq(await query(gaps),[{instrument_id:uid(1),reason:'PRICE_RIGHTS'},{instrument_id:uid(2),reason:'LARGE_DOCUMENT'}]);
+    await db.exec(`set local test.viewer='${uid(322)}'`);
+    eq(await query(gaps),[{instrument_id:uid(1),reason:'PRICE_RIGHTS'}]);
+    await db.exec("update gpt_market_runs set notes='{\"admission_ledger\":'");
+    eq(await query(gaps),[]);
+    eq((await query("select has_function_privilege('anon','public.research_update_gaps_v1()','execute') as allowed"))[0].allowed,false);
+  });
   await scenario('release alters only authorized schedules and adds one ASX enqueue without executing jobs',async()=>{
     const after=await cron();eq(after.length,7);
     for(const n of [1,2,5,6])eq(after.find(r=>r.jobid===n),cronBefore.find(r=>r.jobid===n));

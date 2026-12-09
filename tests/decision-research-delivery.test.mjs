@@ -28,6 +28,7 @@ function load(name,{react=React,research}={}){
     if(specifier==='@/lib/watchlist-recommendations.mjs')return watchlistRecommendations;
     if(specifier==='@/lib/supabase-browser')return {getBrowserSupabase(){throw new Error('Unexpected data service access in rendering test');}};
     if(specifier==='./SharedResearchRecommendations')return research;
+    if(specifier==='./ResearchUpdateGap')return {default:()=>null,useResearchGaps:()=>new Map()};
     if(specifier==='./TradingPipelineStatus')return {default:({children})=>React.createElement('section',{'aria-label':'Review status fixture'},children)};
     if(specifier==='./SharedAIPerformance')return {default:()=>null};
     throw new Error('Unconfigured component dependency: '+specifier);
