@@ -1,13 +1,13 @@
 {
   "protocol": 1,
-  "revision": 263,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "d7103d8a-4fb1-471f-a241-a1e7ebb9c6a3",
-  "taskId": "research-coverage-dec09",
-  "task": "Explain missing research, align history eligibility and recover ASX sources",
+  "revision": 264,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "components",
     "tests",
@@ -17,9 +17,9 @@
     "automation"
   ],
   "startedAt": "2026-12-09T06:01:05.958Z",
-  "heartbeatAt": "2026-12-09T23:04:29.762Z",
-  "localChanges": "clean",
-  "branch": "codex/research-coverage-dec09",
+  "heartbeatAt": "2026-12-09T23:04:44.930Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2",
   "stableIntegration": null,
   "production": {
@@ -177,7 +177,7 @@
     "path": "journal/000033-research-coverage-dec09.json",
     "commit": "0d1a536c5f340a0504fdf104a5bacb593eadecb2"
   },
-  "releasedAt": "2026-12-09T00:07:22.560Z",
+  "releasedAt": "2026-12-09T23:04:44.930Z",
   "lastOwner": "Cody",
   "handoff": null
 }
