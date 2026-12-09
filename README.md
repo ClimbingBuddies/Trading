@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Explain missing research, align history eligibility and recover ASX sources
 
-Started (UTC): 2026-12-08T23:42:19.988Z
+Started (UTC): 2026-12-09T06:01:05.958Z
 
-Heartbeat (UTC): 2026-12-09T00:07:22.560Z
+Heartbeat (UTC): 2026-12-09T06:01:05.958Z
 
-Branch: n/a
+Branch: codex/research-coverage-dec09
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: 57ddf2090b10e9243af463d7c5450d8a72a3a74a
+Published commit: none verified
 
-State revision: 255
+State revision: 256
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
