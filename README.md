@@ -1,21 +1,21 @@
-# DEVELOPMENT LOCK AVAILABLE
+# ACTIVE DEVELOPMENT — DO NOT MODIFY
 
-Status: free
+Status: held
 
-Owner: none
+Owner: Cody
 
-Task: none
+Task: Reconcile interrupted external research without replay
 
-Started (UTC): 2026-12-09T23:15:17.267Z
+Started (UTC): 2026-12-10T06:05:03.239Z
 
-Heartbeat (UTC): 2026-12-09T23:45:32.256Z
+Heartbeat (UTC): 2026-12-10T06:05:03.239Z
 
-Branch: n/a
+Branch: codex/external-review-recovery
 
-Local changes at last observation: secured
+Local changes at last observation: clean
 
-Published commit: ef6aab038a3fc8817baa715a21562c49d861d15d
+Published commit: none verified
 
-State revision: 275
+State revision: 276
 
 Read state.json before acting. A stale heartbeat is never permission to take over. This branch is authoritative; the issue is a display only. Do not merge this branch into application branches.
