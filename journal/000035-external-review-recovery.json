@@ -1,0 +1,53 @@
+{
+  "description": "PR #83 integrated. Match ended hosted invocations to interrupted External Opinion receipts and report saved counters without replay.",
+  "databaseAndApi": "Read-only diagnostic; no database changes or deployment.",
+  "decisions": [
+    "Compare the original attempt, SHA, hosted window and New York review date. Preserve prior-date evidence and check eligibility separately for new work."
+  ],
+  "risks": [
+    "Scheduled connection identity rejection still requires effective runtime verification. Source checkpoints and review counters have different meanings."
+  ],
+  "tests": [
+    {
+      "command": "node scripts/test-external-review-interruption.mjs",
+      "result": "passed",
+      "scope": "Actual SQL defaults, identity and ambiguity, per-source counters and receipt states."
+    },
+    {
+      "command": "Read-only hosted reconciliation and merged SQL verification",
+      "result": "passed",
+      "scope": "Original task history and named connection matched the open receipts. Reviewed SQL matches operational branch."
+    }
+  ],
+  "outstanding": [
+    "Verify an eligible scheduled run can progress through External Opinion, fresh watched research and publication. Preserve historic unfinished states until authorized reconciliation."
+  ],
+  "recovery": "Revert PR #83 on the operational branch. No data rollback is required.",
+  "sequence": 35,
+  "timestamp": "2026-12-10T06:12:05.617Z",
+  "author": "Cody",
+  "taskId": "external-review-recovery",
+  "commit": "3f7faaf701227fba02342bc3a772e7744e5fe297",
+  "baseCommit": "ef6aab038a3fc8817baa715a21562c49d861d15d",
+  "branch": "codex/external-review-recovery",
+  "files": [
+    "automation/daily-trading-controller.md",
+    "documentation/operational-runbook.md",
+    "documentation/pipelines/external-opinion-pipeline.md",
+    "documentation/trading-pipeline-reliability.md",
+    "scripts/external-review-interruption.sql",
+    "scripts/test-external-review-interruption.mjs"
+  ],
+  "checkpoints": {
+    "localWorking": "3f7faaf701227fba02342bc3a772e7744e5fe297",
+    "locallyTested": "3f7faaf701227fba02342bc3a772e7744e5fe297",
+    "remotelyPublished": "3f7faaf701227fba02342bc3a772e7744e5fe297",
+    "approvedStableIntegration": null,
+    "production": {
+      "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
+      "deployment": "dpl_Faea5XSbZDdFqXmhU2E25xfHWdPg",
+      "verification": "observed-ready-not-revalidated"
+    }
+  },
+  "evidenceNote": "Test results are explicit author attestations; stable integration requires separate approval and evidence."
+}
