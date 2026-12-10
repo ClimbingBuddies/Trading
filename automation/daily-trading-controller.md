@@ -1,7 +1,7 @@
 # Daily Trading Controller
 
-**Specification version:** 1.19 (hosted ASX alert verification and issuer proof)
-**Last updated:** 30 November 2026
+**Specification version:** 1.20 (reconcile interrupted external review receipts)
+**Last updated:** 10 December 2026
 **System:** Discover Boulders Markets / Trading  
 **Supabase project:** `glvbqcplgjdfgjyknzsa`
 
@@ -195,7 +195,7 @@ Use only permissions already available to the scheduled Trading task. Do not req
 - Opportunity run-audit semantics remain governed by its specification.
 - Do not create a second Opportunity exposure historical batch while one is running.
 - If a stage is `running` with recent activity, do not race it.
-- If a stale running state is suspected, diagnose from durable timestamps and runbook rules before repairing it.
+- When a hosted invocation has ended with an open External Opinion receipt, follow the interrupted-review procedure in `documentation/trading-pipeline-reliability.md` and retrieve `scripts/external-review-interruption.sql` from this same commit. Verify original execution times, scope and current authority before any eligible continuation.
 
 ## Weekend and non-session behaviour
 

@@ -28,6 +28,18 @@ Coverage limitations remain PARTIAL, never COMPLETE. Calendar expiry warnings be
 
 ## Recovery
 
+### An ended controller with an open External Opinion receipt
+
+Retrieve the original scheduled invocation and its recorded start, end, exact source SHA and External attempt UUID from the hosted result. A task can end with a database receipt still marked running. Keep these identifiers in the protected operational record.
+
+1. Check the original rejection and the effective task connection. Compare the Supabase tool's selected connection with the owner-approved name, connection entry and Trading project. Record whether the rejection came from approval review or from the database. Recorded grants and a successful tracker read cannot clear a controller rejection. Respect the rejected operation and the existing scope. If the two identity records disagree, give the owner the fault issue and the original operation time for review with the platform.
+2. In an authorized read-only diagnostic context, use [external-review-interruption.sql](../scripts/external-review-interruption.sql) from the verified source. Fill its four typed inputs from the original result. It matches the exact attempt and looks for a single scheduled subsystem review started within that attempt's hosted window on its New York review date. If the row was reused, the match may be unavailable. Verify the match against any original subsystem receipt before acting. The query reads run counters and source-family checkpoints. Report each level separately. For a missing or ambiguous match, use existing protected history to resolve identity.
+3. Verify hosted execution has ended and check for active workers and later attempts to the same review. Treat this diagnostic as a description of saved state only. A source family may report a failure after saving observations. Preserve those observations and checkpoints. The standard finalizer rebuilds consensus, changes completion time and recomputes coverage from available data. Never use it merely to clear yesterday's running flag. Historical counters and the number of distinct instruments checked require their own evidence.
+4. On the next legitimate invocation, apply the existing connection, overlap, session-date and admission checks. Inspect the prior interruption separately from today's work. A prior-date claim and review have date-scoped identities. If current work is independently eligible, there is no live overlap and current authority is verified, continue with the actual current New York date. When the target is the same review and its receipt is still running, preserve it for authorized reconciliation before continuing. An unresolved historical incident stays visible. The tracker remains read-only.
+
+
+### Missing receipts and other recovery cases
+
 After a missing initial receipt, inspect the hosted run result when available and the latest **comments** on the progress and controller incidents as well as their descriptions. A controller can start and have its first claim rejected before any attempt exists in Trading. Report that distinctly from a disabled schedule or an unknown run state. Record the rejection reason, task role, last successful comparable invocation and whether any write committed. Leave rejected operations stopped while the owner reviews the runtime's effective authority.
 
 1. Inspect the incident, invocation UUID, source SHA and actual subsystem records.
