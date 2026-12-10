@@ -357,6 +357,8 @@ If a required evidence layer is unavailable, report that explicitly rather than 
 
 #### Controller coverage recovery (17 November 2026)
 
+For an ended hosted run with an open External Opinion stage, use the [interrupted-review procedure](trading-pipeline-reliability.md#an-ended-controller-with-an-open-external-opinion-receipt) to match the original receipts and compare saved counters before considering any continuation.
+
 ##### Yahoo placeholder recovery (18 November 2026)
 
 The 18 November scheduled controller adopted v1.12 at `2db26e9` and completed Opportunity, partially completed External Opinion, then blocked Market on ASX session conflict plus Tiingo saved-output rights. Publication lacked fresh assessment and evaluation retained the Tiingo restriction. Training-setting uncertainty was no longer the blocker. This is source-adoption evidence, not business acceptance.

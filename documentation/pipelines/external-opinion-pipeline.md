@@ -77,6 +77,8 @@ The scheduled workflow must use the trusted helpers rather than inserting direct
 - persists terminal `succeeded`, `partial` or `failed` state;
 - leaves no started review without a terminal outcome when the runner reaches finalisation.
 
+If the hosted invocation ends before finalization, use the [interrupted-review diagnostic](../trading-pipeline-reliability.md#an-ended-controller-with-an-open-external-opinion-receipt). An older open receipt retains its original New York review date.
+
 ## Canonical identity and idempotent ingestion
 
 `external_opinion.ingest_opinion_v1(...)` is the only approved scheduled ingestion path.
