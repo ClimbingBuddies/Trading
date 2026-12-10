@@ -1,6 +1,6 @@
 {
   "protocol": 1,
-  "revision": 277,
+  "revision": 278,
   "status": "held",
   "owner": "Cody",
   "ownerId": "cody",
@@ -14,10 +14,10 @@
     "tests"
   ],
   "startedAt": "2026-12-10T06:05:03.239Z",
-  "heartbeatAt": "2026-12-10T06:05:33.398Z",
-  "localChanges": "unknown-editing",
+  "heartbeatAt": "2026-12-10T06:09:55.791Z",
+  "localChanges": "clean",
   "branch": "codex/external-review-recovery",
-  "publishedCommit": null,
+  "publishedCommit": "3f7faaf701227fba02342bc3a772e7744e5fe297",
   "stableIntegration": null,
   "production": {
     "commit": "84a40702f4beaa7f11359772682b36d5831d23c1",
