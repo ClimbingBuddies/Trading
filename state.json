@@ -1,22 +1,22 @@
 {
   "protocol": 1,
-  "revision": 279,
-  "status": "held",
-  "owner": "Cody",
-  "ownerId": "cody",
-  "cloneId": "a70b247a-5a71-4c2c-acf8-986bda831196",
-  "acquisitionId": "dd8cb74b-410c-4d6a-837e-895cc88a5224",
-  "taskId": "external-review-recovery",
-  "task": "Reconcile interrupted external research without replay",
+  "revision": 280,
+  "status": "free",
+  "owner": null,
+  "ownerId": null,
+  "cloneId": null,
+  "acquisitionId": null,
+  "taskId": null,
+  "task": null,
   "scope": [
     "controller",
     "diagnostics",
     "tests"
   ],
   "startedAt": "2026-12-10T06:05:03.239Z",
-  "heartbeatAt": "2026-12-10T06:12:05.618Z",
-  "localChanges": "clean",
-  "branch": "codex/external-review-recovery",
+  "heartbeatAt": "2026-12-10T06:12:21.177Z",
+  "localChanges": "secured",
+  "branch": null,
   "publishedCommit": "3f7faaf701227fba02342bc3a772e7744e5fe297",
   "stableIntegration": null,
   "production": {
@@ -174,7 +174,7 @@
     "path": "journal/000035-external-review-recovery.json",
     "commit": "3f7faaf701227fba02342bc3a772e7744e5fe297"
   },
-  "releasedAt": "2026-12-09T23:45:32.256Z",
+  "releasedAt": "2026-12-10T06:12:21.177Z",
   "lastOwner": "Cody",
   "handoff": null
 }
